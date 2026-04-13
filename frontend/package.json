@@ -11,10 +11,11 @@
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.2.2",
+    "@types/aos": "^3.0.7",
     "@types/leaflet": "^1.9.21",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.1",
+    "aos": "^2.3.4",
     "axios": "^1.14.0",
     "clsx": "^2.1.1",
     "firebase": "^12.11.0",
@@ -29,12 +30,13 @@
     "recharts": "^3.8.1",
     "socket.io-client": "^4.8.3",
     "tailwind-merge": "^3.5.0",
-    "typescript": "^6.0.2",
-    "vite": "^8.0.3"
+    "typescript": "^6.0.2"
   },
   "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
     "autoprefixer": "^10.4.27",
     "postcss": "^8.5.8",
-    "tailwindcss": "^4.2.2"
+    "tailwindcss": "^4.2.2",
+    "vite": "^8.0.8"
   }
 }

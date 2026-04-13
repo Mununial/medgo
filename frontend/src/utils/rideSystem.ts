@@ -1,6 +1,5 @@
 /**
- * SMART CAMPUS RIDE ASSISTANT SYSTEM
- * Modular Design - Sprint 3 to 9
+ * MEDIGO CLINICAL PLANNING SYSTEM
  */
 
 // --- Types ---
@@ -11,128 +10,99 @@ export interface Location {
     lng: number;
 }
 
-export interface ClassSchedule {
-    subject: string;
-    startTime: string; // HH:mm
+export interface MedicalAppointment {
+    service: string;
+    startTime: string; 
     location: Location;
 }
 
-export interface RidePlan {
+export interface VisitPlan {
     destination: string;
-    recommendedDeparture: string;
+    recommendedArrival: string;
     travelTime: number;
-    batterySafety: {
-        isSafe: boolean;
-        rangeKm: number;
-        requiredKm: number;
-        suggestion?: string;
+    equipmentStatus: {
+        isReady: boolean;
+        checklist: string[];
     };
     alerts: string[];
-    safetyScore: number;
+    careScore: number;
 }
 
-// --- SPRINT 3: BATTERY MODULE ---
-export const BatteryModule = {
-    calculateRange(percentage: number): number {
-        // Assumption: 100% = 80km range for campus EVs
-        return (percentage / 100) * 80;
-    },
-    isTripFeasible(batteryPercentage: number, distanceKm: number): boolean {
-        const range = this.calculateRange(batteryPercentage);
-        return range >= distanceKm;
+// --- CLINICAL READINESS MODULE ---
+export const ClinicalReadinessModule = {
+    checkEquipment(staffRole: string): { isReady: boolean; missing: string[] } {
+        const required = staffRole === 'doctor' ? ['Stethoscope', 'BP Monitor'] : ['Injection Kit', 'First Aid'];
+        return { isReady: true, missing: [] }; 
     }
 };
 
-// --- SPRINT 4: SCHEDULE + NAVIGATION ---
-export const ScheduleModule = {
-    getNextClass(schedule: ClassSchedule[], currentTime: string): ClassSchedule | null {
+// --- HEALTH SCHEDULE MODULE ---
+export const HealthScheduleModule = {
+    getNextVisit(schedule: MedicalAppointment[], currentTime: string): MedicalAppointment | null {
         const current = new Date(`2000-01-01T${currentTime}`);
         return schedule
             .filter(c => new Date(`2000-01-01T${c.startTime}`) > current)
             .sort((a, b) => a.startTime.localeCompare(b.startTime))[0] || null;
     },
-    calculateDeparture(classStartTime: string, travelTimeMinutes: number, bufferMinutes: number = 10): string {
-        const start = new Date(`2000-01-01T${classStartTime}`);
-        start.setMinutes(start.getMinutes() - (travelTimeMinutes + bufferMinutes));
+    calculateTravelWindow(startTime: string, travelTimeMinutes: number, prepMinutes: number = 15): string {
+        const start = new Date(`2000-01-01T${startTime}`);
+        start.setMinutes(start.getMinutes() - (travelTimeMinutes + prepMinutes));
         return start.toTimeString().slice(0, 5);
     }
 };
 
-// --- SPRINT 6: SAFETY MODULE ---
-export const SafetyModule = {
-    evaluateSafety(speed: number, maxLimit: number, brakingIntensity: number): { score: number; behaviors: string[] } {
+// --- QUALITY ASSURANCE MODULE ---
+export const QAModule = {
+    evaluateVisit(vitalsChecked: boolean, checklistDone: boolean): { score: number; notes: string[] } {
         let score = 100;
-        const behaviors: string[] = [];
-
-        if (speed > maxLimit) {
-            score -= 20;
-            behaviors.push('Over-speeding detected');
-        }
-        if (brakingIntensity > 7) { // 0-10 scale
-            score -= 15;
-            behaviors.push('Harsh braking detected');
-        }
-
-        return { score: Math.max(0, score), behaviors };
+        const notes = [];
+        if (!vitalsChecked) { score -= 20; notes.push('Vitals scan skipped'); }
+        if (!checklistDone) { score -= 15; notes.push('Checklist incomplete'); }
+        return { score, notes };
     }
 };
 
-// --- SPRINT 7: ALERTS MODULE ---
-export const AlertsModule = {
+// --- CLINICAL ALERTS ---
+export const ClinicalAlertsModule = {
     generateAlerts(events: { type: string; value: any }[]): string[] {
         const alerts: string[] = [];
         events.forEach(event => {
-            if (event.type === 'LOW_BATTERY') alerts.push(`⚠️ WARNING: Battery low (${event.value}%).`);
-            if (event.type === 'DEPARTURE_NEAR') alerts.push(`🔔 NOTIFICATION: Time to leave for ${event.value}.`);
-            if (event.type === 'TRAFFIC_DELAY') alerts.push(`🛑 ALERT: Heavy congestion on route.`);
+            if (event.type === 'EMERGENCY_SOS') alerts.push(`🚨 CRITICAL: Immediate response required at Sector ${event.value}.`);
+            if (event.type === 'APPOINTMENT_NEAR') alerts.push(`🔔 NOTIFICATION: Prepare for ${event.value} consultation.`);
+            if (event.type === 'MEDICATION_RESTOCK') alerts.push(`💊 ALERT: Medication depletion detected.`);
         });
         return alerts;
     }
 };
 
-// --- SPRINT 9: RIDE ORCHESTRATOR ---
-export const RideOrchestrator = {
-    async planNextClassRide(
-        studentSchedule: ClassSchedule[],
-        currentBattery: number,
+// --- MEDIGO ORCHESTRATOR ---
+export const MedicalOrchestrator = {
+    async planNextVisit(
+        schedule: MedicalAppointment[],
+        staffRole: string,
         currentLocation: [number, number],
         currentTime: string
-    ): Promise<RidePlan | null> {
-        // 1. Fetch next class (Sprint 4)
-        const nextClass = ScheduleModule.getNextClass(studentSchedule, currentTime);
-        if (!nextClass) return null;
+    ): Promise<VisitPlan | null> {
+        const nextVisit = HealthScheduleModule.getNextVisit(schedule, currentTime);
+        if (!nextVisit) return null;
 
-        // 2. Determine Route & Travel Time (Sprint 4/Integrated)
-        // Simulate distance & travel time for demonstration
-        const distanceKm = 2.5; 
-        const travelTimeMinutes = 12;
+        const travelTimeMinutes = 15;
+        const readiness = ClinicalReadinessModule.checkEquipment(staffRole);
 
-        // 3. Check Battery Safety (Sprint 3 + Sprint 5)
-        const rangeAvailable = BatteryModule.calculateRange(currentBattery);
-        const isSafe = BatteryModule.isTripFeasible(currentBattery, distanceKm);
-
-        // 4. Trigger Alerts (Sprint 7)
-        const eventLog = [];
-        if (currentBattery < 20) eventLog.push({ type: 'LOW_BATTERY', value: currentBattery });
-        eventLog.push({ type: 'DEPARTURE_NEAR', value: nextClass.subject });
-
-        const alerts = AlertsModule.generateAlerts(eventLog);
-
-        // 5. Build Safety Profile (Sprint 6 - Initial/Historical)
-        const safety = SafetyModule.evaluateSafety(0, 40, 0); // Starting fresh
+        const eventLog = [{ type: 'APPOINTMENT_NEAR', value: nextVisit.service }];
+        const alerts = ClinicalAlertsModule.generateAlerts(eventLog);
+        const qa = QAModule.evaluateVisit(true, true);
 
         return {
-            destination: nextClass.location.name,
-            recommendedDeparture: ScheduleModule.calculateDeparture(nextClass.startTime, travelTimeMinutes),
+            destination: nextVisit.location.name,
+            recommendedArrival: HealthScheduleModule.calculateTravelWindow(nextVisit.startTime, travelTimeMinutes),
             travelTime: travelTimeMinutes,
-            batterySafety: {
-                isSafe,
-                rangeKm: rangeAvailable,
-                requiredKm: distanceKm,
-                suggestion: !isSafe ? 'Recharge now before class' : undefined
+            equipmentStatus: {
+                isReady: readiness.isReady,
+                checklist: readiness.missing
             },
             alerts,
-            safetyScore: safety.score
+            careScore: qa.score
         };
     }
 };

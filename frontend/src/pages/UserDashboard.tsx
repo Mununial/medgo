@@ -1,65 +1,88 @@
 import { useState, useEffect, useRef } from 'react';
-import { io } from 'socket.io-client';
-import RideMap from '../components/RideMap';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { socket } from '../socket';
+import RideMap from '../components/RideMap'; 
 import { 
-    MapPin, Navigation, Car, Bike, Phone, MessageSquare, Menu, Activity, 
+    MapPin, Navigation, Stethoscope, ClipboardCheck, Phone, MessageSquare, Menu, Activity, 
     LogOut, CheckCircle2, Star, Sparkles, Calendar, X, Send, AlertTriangle, 
-    Battery, User as UserIcon, IndianRupee, Mic, Headset, AlertCircle, Zap,
-    ChevronUp, Clock, RotateCcw, Search, ShieldCheck, Map as MapIcon
+    User as UserIcon, IndianRupee, Mic, Headset, AlertCircle, Zap,
+    ChevronUp, Clock, RotateCcw, Search, ShieldCheck, Map as MapIcon,
+    FileText, Video, Pill, FlaskConical, Thermometer, Plus, BriefcaseMedical,
+    ArrowRight, ChevronRight
 } from 'lucide-react';
 import { motion, AnimatePresence, useDragControls } from 'framer-motion';
-import { KIIT_LOCATIONS, CAMPUS_CENTER } from '../data/kiitData';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
+import { KIIT_LOCATIONS, CAMPUS_CENTER } from '../data/kiitData'; 
 import { useAuth } from '../context/AuthContext';
-import { RideOrchestrator, RidePlan, ClassSchedule } from '../utils/rideSystem';
+import ServiceDetails from '../components/ServiceDetails';
+import { useGeolocation } from '../hooks/useGeolocation';
 
-const socket = io(import.meta.env.VITE_API_URL);
 
-// Mock Schedule for demonstration
-const MOCK_SCHEDULE: ClassSchedule[] = [
-    { subject: 'Advanced Architecture', startTime: '16:00', location: KIIT_LOCATIONS[4] },
-    { subject: 'Cloud Grid Systems', startTime: '18:30', location: KIIT_LOCATIONS.find(l => l.name.includes('SCA')) || KIIT_LOCATIONS[2] },
-];
+function MenuLink({ icon, label, onClick }: any) {
+    return (
+        <button onClick={onClick} className="w-full flex items-center gap-4 p-4 hover:bg-slate-50 rounded-2xl transition-all group">
+            <div className="text-slate-400 group-hover:text-violet-600 transition-colors">{icon}</div>
+            <span className="text-[11px] font-black uppercase tracking-widest text-slate-600 group-hover:text-slate-900">{label}</span>
+        </button>
+    );
+}
 
 export default function UserDashboard() {
     const { user, logout } = useAuth();
-    const [status, setStatus] = useState<'idle' | 'searching' | 'accepted' | 'ongoing' | 'completed' | 'cancelled'>('idle');
+    const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const { location: userLiveLocation } = useGeolocation();
+    const [status, setStatus] = useState<'idle' | 'searching' | 'accepted' | 'en_route' | 'ongoing' | 'completed' | 'cancelled' | 'arrived'>('idle');
     const [pickup, setPickup] = useState(KIIT_LOCATIONS[0].id);
     const [drop, setDrop] = useState(KIIT_LOCATIONS[1].id);
-    const [driver, setDriver] = useState<any>(null);
+    const [staff, setStaff] = useState<any>(null);
     const [history, setHistory] = useState<any[]>([]);
     
     // UI States
     const [sheetState, setSheetState] = useState<'collapsed' | 'mid' | 'full'>('mid');
-    const [view, setView] = useState<'main' | 'history' | 'assistant'>('main');
-    const [vehicleType, setVehicleType] = useState<'bike' | 'car'>('car');
+    const [view, setView] = useState<'main' | 'history' | 'assistant' | 'emergency' | 'support'>('main');
+    const [grievanceText, setGrievanceText] = useState('');
+    const [isSubmittingGrievance, setIsSubmittingGrievance] = useState(false);
+    const [serviceType, setServiceType] = useState<'doctor' | 'nurse' | 'lab' | 'emergency'>('doctor');
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [rideId, setRideId] = useState<string | null>(null);
+    const [visitId, setVisitId] = useState<string | null>(null);
     const [otp, setOtp] = useState<string>('');
     const [distance, setDistance] = useState<string>('0.0');
-    const [fare, setFare] = useState<number>(0);
+    const [fee, setFee] = useState<number>(0);
     const [duration, setDuration] = useState<string>('0');
     const [currentRoute, setCurrentRoute] = useState<[number, number][] | undefined>(undefined);
+    const [staffDistance, setStaffDistance] = useState<string>('0.0');
+    const [bookingStep, setBookingStep] = useState<'selection' | 'details'>('selection');
     const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
-    const [driverDistance, setDriverDistance] = useState<string>('0.0');
     
-    // Search focus states to prevent map interference
     const [isInputFocused, setIsInputFocused] = useState(false);
+    const [searchInput, setSearchInput] = useState('');
+    const [searchResults, setSearchResults] = useState<any[]>([]);
+    const [smartPlan, setSmartPlan] = useState<any>({ title: '', suggestion: '', time: '' });
+    const [visitType, setVisitType] = useState<string>('Home Visit');
 
-    // Smart Assistant
-    const [smartPlan, setSmartPlan] = useState<RidePlan | null>(null);
 
     // Chat
     const [isChatOpen, setIsChatOpen] = useState(false);
     const [messages, setMessages] = useState<any[]>([]);
     const [newMessage, setNewMessage] = useState('');
-    const [isCalling, setIsCalling] = useState(false);
     const [showSOS, setShowSOS] = useState(false);
     const [isSOSLoading, setIsSOSLoading] = useState(false);
-    const [cancelReasonOpen, setCancelReasonOpen] = useState(false);
-    const [showComplaint, setShowComplaint] = useState(false);
-    const [complaintText, setComplaintText] = useState('');
-    const [rating, setRating] = useState(0);
     const [toast, setToast] = useState<{message: string, type: 'success' | 'error' | 'info'} | null>(null);
+    const [rating, setRating] = useState(0);
+    const [notifications, setNotifications] = useState<any[]>([]);
+    const [userSubscription, setUserSubscription] = useState<any>(null);
+
+    // AI Health Check State
+    const [symptoms, setSymptoms] = useState('');
+    const [aiDiagnosis, setAiDiagnosis] = useState<any>(null);
+
+    const addToHistory = (entry: any) => {
+        const updatedHistory = [entry, ...history];
+        setHistory(updatedHistory);
+        localStorage.setItem('med_history', JSON.stringify(updatedHistory));
+    };
 
     const showToast = (message: string, type: 'success' | 'error' | 'info' = 'info') => {
         setToast({ message, type });
@@ -69,56 +92,104 @@ export default function UserDashboard() {
     const chatEndRef = useRef<HTMLDivElement>(null);
     const dragControls = useDragControls();
 
-    // Restoring Active Ride
     useEffect(() => {
-        const savedRide = localStorage.getItem('active_ride');
-        if (savedRide) {
+        AOS.init({ duration: 800, once: true });
+    }, []);
+
+    useEffect(() => {
+        const type = searchParams.get('type');
+        if (type && ['doctor', 'nurse', 'lab', 'emergency'].includes(type)) {
+            setServiceType(type as any);
+            setBookingStep('details');
+            setSheetState('full');
+            
+            // Set base fee
+            const fees = { doctor: 500, nurse: 300, lab: 450, emergency: 1000 };
+            setFee(fees[type as keyof typeof fees]);
+        }
+    }, [searchParams]);
+
+    useEffect(() => {
+        const savedVisit = localStorage.getItem('active_visit');
+        if (savedVisit) {
             try {
-                const parsed = JSON.parse(savedRide);
-                setStatus(parsed.status);
-                setPickup(parsed.pickup);
-                setDrop(parsed.drop);
-                setRideId(parsed.id);
-                if (parsed.driver) setDriver(parsed.driver);
-                if (parsed.otp) setOtp(parsed.otp);
-                if (parsed.fare) setFare(parsed.fare);
-                if (parsed.vehicleType) setVehicleType(parsed.vehicleType);
-                if (parsed.status !== 'idle') setSheetState('mid');
+                const parsed = JSON.parse(savedVisit);
+                setStatus(parsed.status); setPickup(parsed.pickup); setDrop(parsed.drop);
+                setVisitId(parsed.id); if (parsed.staff) setStaff(parsed.staff);
+                if (parsed.otp) setOtp(parsed.otp); if (parsed.fee) setFee(parsed.fee);
+                if (parsed.serviceType) setServiceType(parsed.serviceType);
+                if (parsed.status !== 'idle') {
+                    setSheetState('mid');
+                    socket.emit('join_booking', { bookingId: parsed.id });
+                }
             } catch(e) {}
         }
     }, []);
 
-    // Save Active Ride state on change
     useEffect(() => {
         if (status === 'idle' || status === 'completed' || status === 'cancelled') {
-            localStorage.removeItem('active_ride');
+            localStorage.removeItem('active_visit');
         } else {
-            localStorage.setItem('active_ride', JSON.stringify({
-                status, pickup, drop, id: rideId, driver, otp, fare, vehicleType
-            }));
+            localStorage.setItem('active_visit', JSON.stringify({ status, pickup, drop, id: visitId, staff, otp, fee, serviceType }));
         }
-    }, [status, pickup, drop, rideId, driver, otp, fare, vehicleType]);
+    }, [status, pickup, drop, visitId, staff, otp, fee, serviceType]);
 
     useEffect(() => {
-        chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, [messages, isChatOpen]);
-
-    useEffect(() => {
-        const saved = localStorage.getItem('ride_history');
+        const saved = localStorage.getItem('med_history');
         if (saved) setHistory(JSON.parse(saved));
         
-        // Assistant Plan
-        const time = new Date().toTimeString().slice(0, 5);
-        RideOrchestrator.planNextClassRide(MOCK_SCHEDULE, 85, [CAMPUS_CENTER.lat, CAMPUS_CENTER.lng], time)
-            .then(plan => setSmartPlan(plan));
-    }, []);
+        // Fetch extended history from backend
+        if (user?.uid) {
+            fetch(`http://localhost:5000/api/history/${user.uid}`)
+                .then(res => res.json())
+                .then(data => {
+                    const local = JSON.parse(localStorage.getItem('med_history') || '[]');
+                    const combined = [...data, ...local];
+                    // Remove duplicates by ID
+                    const unique = combined.filter((v, i, a) => a.findIndex(t => (t.id === v.id)) === i);
+                    setHistory(unique);
+                })
+                .catch(() => {});
+                
+            fetch(`http://localhost:5000/api/notifications/${user.uid}`)
+                .then(res => res.json())
+                .then(data => setNotifications(data))
+                .catch(() => {});
+        }
 
-    const addToHistory = (ride: any) => {
-        setHistory(prev => {
-            const newHistory = [ride, ...prev];
-            localStorage.setItem('ride_history', JSON.stringify(newHistory));
-            return newHistory;
-        });
+        setSmartPlan({ title: 'Weekly Checkup Recommended', suggestion: 'Based on your history, a General Physician visit is advised.', time: 'Next Available: Today 5:00 PM' });
+    }, [user?.uid]);
+
+    useEffect(() => {
+        if (user?.subscription) {
+            setUserSubscription(user.subscription);
+        } else if (user?.uid) {
+            // Check if it's one of our seeded users
+            if (user.uid.startsWith('USER-')) {
+                const plan = user.uid === 'USER-001' ? 'Premium' : (user.uid === 'USER-002' ? 'Standard' : 'Basic');
+                setUserSubscription({ plan, expiry: '2026-12-31', status: 'active' });
+            }
+        }
+    }, [user]);
+
+    const runAIHealthCheck = () => {
+        const query = symptoms.toLowerCase();
+        let diagnosis = {
+            result: "Unknown symptoms. Please consult a professional.",
+            type: "General Advice",
+            action: "Book Doctor",
+            severity: "info"
+        };
+
+        if (query.includes('fever') && query.includes('cough')) {
+            diagnosis = { result: "Potential Viral Infection detected.", type: "AI Warning", action: "Book Doctor", severity: "warning" };
+        } else if (query.includes('headache')) {
+            diagnosis = { result: "Likely Mild Stress or Dehydration.", type: "AI Suggestion", action: "Book Nurse", severity: "info" };
+        } else if (query.includes('chest pain')) {
+            diagnosis = { result: "CRITICAL: Emergency warning detected.", type: "SOS ALERT", action: "TRIGGER SOS", severity: "emergency" };
+        }
+
+        setAiDiagnosis(diagnosis);
     };
 
     const fetchRoute = async (start: [number, number], end: [number, number]) => {
@@ -131,713 +202,711 @@ export default function UserDashboard() {
                 setCurrentRoute(points);
                 setDistance((data.routes[0].distance / 1000).toFixed(1));
                 setDuration(Math.round(data.routes[0].duration / 60).toString());
-                setFare(Math.round((data.routes[0].distance / 1000) * (vehicleType === 'bike' ? 8 : 15)));
+                const baseFee = serviceType === 'doctor' ? 500 : (serviceType === 'nurse' ? 300 : 450);
+                setFee(Math.round(baseFee + (data.routes[0].distance / 1000) * 20));
             }
-        } catch (error) { console.error('Route Sync Error:', error); }
+        } catch (error) { console.error('Route Plan Error:', error); }
+    };
+
+    const handleSearch = async (query: string) => {
+        setSearchInput(query);
+        if (query.length < 3) { setSearchResults([]); return; }
+        try {
+            const resp = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query + ' Bhubaneswar')}&addressdetails=1&limit=5`);
+            const data = await resp.json();
+            setSearchResults(data);
+        } catch (e) { console.error("Search Error:", e); }
+    };
+
+    const handleCurrentLocation = () => {
+        if ("geolocation" in navigator) {
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+                const coords: [number, number] = [pos.coords.latitude, pos.coords.longitude];
+                setUserLocation(coords); setPickup('CURRENT_LOCATION');
+                showToast('DETECTING ADDRESS...', 'info');
+                try {
+                    const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${coords[0]}&lon=${coords[1]}`);
+                    const data = await resp.json();
+                    setSearchInput(data.display_name);
+                } catch (e) { setSearchInput("My Current Location"); }
+            });
+        }
+    };
+
+    const selectLocation = (item: any) => {
+        const coords: [number, number] = [parseFloat(item.lat), parseFloat(item.lon)];
+        setUserLocation(coords); setPickup(item.display_name); setSearchResults([]);
+        setSearchInput(item.display_name); setIsInputFocused(false);
     };
 
     useEffect(() => {
-        if (status === 'accepted' && driver?.location && !currentRoute) {
-            const pLoc = KIIT_LOCATIONS.find(l => l.id === pickup);
-            if (pLoc) fetchRoute(driver.location, [pLoc.lat, pLoc.lng]);
-        } else if (status === 'ongoing' && !currentRoute) {
-            const pLoc = KIIT_LOCATIONS.find(l => l.id === pickup);
-            const dLoc = KIIT_LOCATIONS.find(l => l.id === drop);
-            if (pLoc && dLoc) fetchRoute([pLoc.lat, pLoc.lng], [dLoc.lat, dLoc.lng]);
-        } else if (status === 'idle') {
-            const pLoc = KIIT_LOCATIONS.find(l => l.id === pickup);
-            const dLoc = KIIT_LOCATIONS.find(l => l.id === drop);
-            if (pLoc && dLoc) fetchRoute([pLoc.lat, pLoc.lng], [dLoc.lat, dLoc.lng]);
+        const isOnline = visitType === 'Online Video' || visitType === 'Audio/Chat';
+        if ((status === 'accepted' || status === 'en_route' || status === 'ongoing' || status === 'arrived') && staff?.location && userLocation && !isOnline) {
+            if (!currentRoute) {
+                fetchRoute(staff.location as [number, number], userLocation);
+            }
+        } else if (status === 'completed' || status === 'idle' || status === 'cancelled') {
+            setCurrentRoute(undefined);
         }
-    }, [status, pickup, drop, vehicleType]); 
+    }, [status, staff?.location, userLocation]);
 
     useEffect(() => {
-        let watchId: number;
-        if ("geolocation" in navigator) {
-            watchId = navigator.geolocation.watchPosition(
-                (pos) => setUserLocation([pos.coords.latitude, pos.coords.longitude]),
-                (err) => console.log("GPS Error:", err),
-                { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
-            );
-        }
-
-        socket.on('ride_accepted', (data) => {
-            setDriver(data.vehicle);
-            if (data.rideId) setRideId(data.rideId);
+        socket.on('provider_assigned', (data) => {
+            console.log('Provider Assigned:', data);
+            setStaff(data.provider);
+            setVisitId(data.bookingId || data.id);
+            setOtp(data.otp);
             setStatus('accepted');
-            setCurrentRoute(undefined);
-            setMessages([]);
-            setSheetState('mid'); // Auto expand
+            setSheetState('mid');
+            showToast('MEDICAL SPECIALIST ASSIGNED', 'success');
         });
 
-        socket.on('receive_message', (data) => {
-            setMessages(prev => [...prev, data]);
+        socket.on('assignment_accepted', (data) => {
+            setStaff(data.profile); if (data.visitId) setVisitId(data.visitId);
+            setStatus('accepted'); setCurrentRoute(undefined); setMessages([]);
+            setSheetState('mid'); showToast('MEDICAL STAFF ASSIGNED', 'success');
         });
 
-        socket.on('driver_location', (newLoc) => {
-            setDriver(prev => prev ? { ...prev, location: newLoc } : null);
-            const pLoc = KIIT_LOCATIONS.find(l => l.id === pickup);
-            if (pLoc) {
+        socket.on('staff_realtime_location', (data) => {
+            console.log('Location Update:', data);
+            const newLoc = data?.location || data;
+            if (!newLoc) return;
+
+            const locArray: [number, number] = Array.isArray(newLoc) ? newLoc : [newLoc.lat, newLoc.lng];
+            
+            setStaff(prev => prev ? { ...prev, location: locArray } : { id: 'staff', location: locArray });
+            
+            // Sync status if moving
+            if (status === 'accepted') setStatus('en_route');
+
+            // Handle progress/distance from structured update
+            if (data.distance) setStaffDistance(String(data.distance));
+            if (data.eta) setDuration(String(data.eta));
+
+            // Use userLocation directly for distance if specific structured data is missing
+            if (userLocation && locArray[0] && !data.distance) {
                 const rad = (x: number) => x * Math.PI / 180;
                 const R = 6371;
-                const dLat = rad(pLoc.lat - newLoc[0]);
-                const dLong = rad(pLoc.lng - newLoc[1]);
-                const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(rad(newLoc[0])) * Math.cos(rad(pLoc.lat)) * Math.sin(dLong / 2) * Math.sin(dLong / 2);
-                const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-                const d = R * c;
-                setDriverDistance(d.toFixed(2));
+                const dLat = rad(userLocation[0] - locArray[0]);
+                const dLong = rad(userLocation[1] - locArray[1]);
+                const a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(rad(locArray[0])) * Math.cos(rad(userLocation[0])) * Math.sin(dLong/2) * Math.sin(dLong/2);
+                const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+                setStaffDistance((R * c).toFixed(2));
+                setDuration(Math.max(1, Math.ceil(R * c * 2)).toString());
             }
         });
 
-        socket.on('status_change', (data) => {
-            const oldStatus = status;
+        socket.on('route_update', (data) => {
+             if (data.route) setCurrentRoute(data.route);
+        });
+
+        socket.on('visit_status_change', (data) => {
             setStatus(data.status);
-            if (data.status === 'ongoing' && oldStatus !== 'ongoing') {
-                setCurrentRoute(undefined);
-            }
             if (data.status === 'completed') {
+                showToast('CLINICAL MISSION ACCOMPLISHED', 'success');
+                setSheetState('full'); // Open full to show feedback
                 setCurrentRoute(undefined);
-                setDistance('0.0');
-                setIsChatOpen(false);
-                const pLoc = KIIT_LOCATIONS.find(l => l.id === pickup);
-                const dLoc = KIIT_LOCATIONS.find(l => l.id === drop);
-                addToHistory({
-                    id: rideId,
-                    from: pLoc?.name,
-                    to: dLoc?.name,
-                    fare,
-                    date: new Date().toLocaleDateString(),
-                    type: vehicleType
-                });
-                setTimeout(() => {
-                    setView('receipt' as any);
-                    setSheetState('full');
-                }, 500);
             }
-            if (data.status === 'cancelled') {
-                setStatus('idle');
-                setRideId(null);
-                setDriver(null);
-                showToast('RIDE CANCELLED BY PILOT', 'info');
+            if (data.status === 'ongoing') {
+                showToast('CLINICAL SESSION STARTED', 'info');
+                setSheetState('mid');
             }
         });
 
-        socket.on('ride_already_accepted', () => {
-            showToast('MISSION INTERCEPTED: Ride taken by another Pilot!', 'info');
-            setStatus('idle');
-            setRideId(null);
-            setDriver(null);
-        });
-
-        socket.on('blocked_account', () => {
-            showToast('GRID ACCESS SUSPENDED', 'error');
-            setTimeout(() => logout(), 3000);
-        });
+        socket.on('receive_consult_message', (data) => setMessages(prev => [...prev, data]));
 
         return () => {
-             if (watchId) navigator.geolocation.clearWatch(watchId);
-             socket.off('ride_accepted');
-             socket.off('status_change');
-             socket.off('driver_location');
-             socket.off('receive_message');
-             socket.off('blocked_account');
+            socket.off('provider_assigned');
+            socket.off('assignment_accepted');
+            socket.off('staff_realtime_location');
+            socket.off('visit_status_change');
+            socket.off('receive_consult_message');
+            socket.off('route_update');
         };
-    }, []);
+    }, [pickup, userLocation, status]);
+
+    const handleBooking = (detailsFile?: any) => {
+        if (!pickup && !userLiveLocation) return;
+        const newOtp = Math.floor(1000 + Math.random() * 9000).toString();
+        setOtp(newOtp);
+        
+        let finalLocation = KIIT_LOCATIONS.find(l => l.id === pickup || l.name === pickup);
+        if (!finalLocation && userLocation) {
+            finalLocation = { id: 'CUSTOM', name: pickup, lat: userLocation[0], lng: userLocation[1] };
+        }
+        if (pickup === 'CURRENT_LOCATION' && userLiveLocation) {
+            finalLocation = { id: 'GPS', name: 'PATIENT REAL-TIME LOCATION', lat: userLiveLocation[0], lng: userLiveLocation[1] };
+        }
+
+        if (detailsFile?.visitType) setVisitType(detailsFile.visitType);
+        const serviceData = { 
+            id: `MED-${Date.now()}`, 
+            userId: user.uid, 
+            userName: user.displayName || user.name, 
+            pickup: finalLocation, 
+            serviceType, 
+            fee, 
+            otp: newOtp, 
+            realLocation: userLiveLocation, 
+            clinicalDetails: detailsFile,
+            userLocation: finalLocation // Sync field name with provider
+        };
+        setVisitId(serviceData.id);
+
+        socket.emit('request_service', serviceData);
+        socket.emit('join_booking', { bookingId: serviceData.id });
+        setStatus('searching'); setSheetState('mid'); setBookingStep('selection');
+    };
+
+    const submitGrievance = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!grievanceText.trim()) return;
+        setIsSubmittingGrievance(true);
+        try {
+            const resp = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/complaints`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    userId: user?.uid,
+                    userName: user?.name,
+                    phone: user?.phone || '9999999999',
+                    category: 'GENERAL_SUPPORT',
+                    message: grievanceText,
+                    status: 'PENDING'
+                })
+            });
+            const data = await resp.json();
+            if (data.success) {
+                showToast('GRIEVANCE LOGGED - ADMIN NOTIFIED', 'success');
+                setGrievanceText('');
+                setView('main');
+            }
+        } catch (e) {
+            console.error(e);
+            showToast('NETWORK ERROR', 'error');
+        } finally {
+            setIsSubmittingGrievance(false);
+        }
+    };
 
     const handleSendMessage = (e: React.FormEvent) => {
         e.preventDefault();
-        if (!newMessage.trim() || !rideId) return;
-        const msgData = { rideId, message: newMessage, sender: 'user', timestamp: new Date() };
+        if (!newMessage.trim() || !visitId) return;
+        const msgData = { visitId, message: newMessage, sender: 'patient', timestamp: new Date() };
         setMessages(prev => [...prev, msgData]);
-        socket.emit('send_message', msgData);
+        socket.emit('send_consult_message', msgData);
         setNewMessage('');
-    };
-
-    const sendQuickReply = (msg: string) => {
-        if (!rideId) return;
-        const msgData = { rideId, message: msg, sender: 'user', timestamp: new Date() };
-        setMessages(prev => [...prev, msgData]);
-        socket.emit('send_message', msgData);
     };
 
     const triggerSOS = async () => {
         setIsSOSLoading(true);
         try {
-            await fetch(`${import.meta.env.VITE_API_URL}/api/admin/sos`, {
+            const resp = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/sos`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    userId: user.uid,
-                    userName: user.displayName || user.name,
-                    userPhone: user.phone || user.phoneNumber,
-                    rideId: rideId,
-                    location: userLocation || [20.35, 85.82] // Fallback to Campus
+                    userId: user?.uid,
+                    userName: user?.name,
+                    phone: user?.phone || '9999999999',
+                    location: userLiveLocation || [20.35, 85.82],
+                    status: 'CRITICAL',
+                    type: 'USER_SOS_TRIGGERED'
                 })
             });
-            showToast('COMMAND CENTER ALERTED', 'success');
+            const data = await resp.json();
+            if (data.success) {
+                showToast('EMERGENCY DISPATCHED', 'success');
+            }
+        } catch (e) {
+            console.error('SOS Failure:', e);
+            showToast('SOS FAILED. CALLING HUB...', 'error');
+        } finally {
             setIsSOSLoading(false);
             setShowSOS(false);
-        } catch (e) {
-            showToast('UPLINK FAILED', 'error');
-            setIsSOSLoading(false);
-        }
-    };
-
-    const submitComplaint = async () => {
-        if (!complaintText.trim()) return;
-        const btn = document.activeElement as HTMLButtonElement;
-        const originalText = btn?.innerText || "Submit Report";
-        if(btn) { btn.innerText = "REPORTING..."; btn.disabled = true; }
-        try {
-            await fetch(`${import.meta.env.VITE_API_URL}/api/admin/complaints`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    userId: user.uid,
-                    userName: user.displayName || user.name,
-                    text: complaintText,
-                    rideId: rideId,
-                    driverInfo: driver
-                })
-            });
-            if(btn) btn.innerText = "SUCCESS ✓";
-            setTimeout(() => {
-                setComplaintText('');
-                setShowComplaint(false);
-            }, 1500);
-        } catch(e) { 
-            if(btn) { btn.innerText = originalText; btn.disabled = false; }
-            alert('Failed to log report.');
-        }
-    };
-
-    const handleBooking = () => {
-        if (!pickup || !drop) return;
-        const newOtp = Math.floor(1000 + Math.random() * 9000).toString();
-        setOtp(newOtp);
-        const rideData = {
-            id: `RIDE-${Date.now()}`,
-            userId: user.uid,
-            userName: user.displayName || user.name || user.email?.split('@')[0] || 'Passenger',
-            userPhone: user.phone || user.phoneNumber || '+919876543210',
-            pickup: KIIT_LOCATIONS.find(l => l.id === pickup),
-            drop: KIIT_LOCATIONS.find(l => l.id === drop),
-            vehicleType: vehicleType,
-            fare: fare,
-            otp: newOtp,
-            realLocation: userLocation 
-        };
-        setRideId(rideData.id);
-        socket.emit('request_ride', rideData);
-        setStatus('searching');
-        setSheetState('mid'); 
-    };
-
-    const cancelRide = () => {
-        if(window.confirm('Cancel this ride?')) {
-            socket.emit('update_ride_status', { rideId, status: 'cancelled' });
-            setStatus('idle');
-            setRideId(null);
-            setDriver(null);
         }
     };
 
     const markers: any[] = [];
-    if (userLocation) markers.push({ id: 'real_user', type: 'user', position: userLocation, label: 'YOU' });
-    const pLoc_m = KIIT_LOCATIONS.find(l => l.id === pickup);
-    const dLoc_m = KIIT_LOCATIONS.find(l => l.id === drop);
-    if (pLoc_m) markers.push({ id: 'pickup', type: 'user', position: [pLoc_m.lat, pLoc_m.lng], label: 'Pickup Point' });
-    if (dLoc_m && status !== 'idle') markers.push({ id: 'drop', type: 'target', position: [dLoc_m.lat, dLoc_m.lng], label: 'Destination' });
-    if (driver?.location && status !== 'idle') markers.push({ id: 'driver', type: (driver.type || vehicleType) as any, position: driver.location, label: `${(driver.type || vehicleType).toUpperCase()} PILOT` });
+    if (userLiveLocation) markers.push({ id: 'patient', type: 'user', position: userLiveLocation, label: 'YOU' });
+    
+    // Add destination marker if different from live location or if on visit
+    if (userLocation || pickup !== 'CURRENT_LOCATION') {
+        const destPos = userLocation || (userLiveLocation as [number, number]);
+        if (destPos) markers.push({ id: 'destination', type: 'target', position: destPos, label: 'MEETING POINT' });
+    }
+
+    if (staff?.location && status !== 'idle' && status !== 'searching') {
+        const isEmergency = serviceType === 'emergency';
+        markers.push({ 
+            id: 'staff', 
+            type: isEmergency ? 'bike' : 'car', 
+            position: staff.location, 
+            label: staff.name 
+        });
+    }
+
 
     return (
-        <div className="h-[100dvh] w-full bg-[#f0f0f0] overflow-hidden font-sans relative">
-            {/* BACKGROUND MAP: Interactive unless typing */}
-            <div className={`absolute inset-0 z-0 transition-opacity duration-500 ${isInputFocused ? 'opacity-30' : 'opacity-100'} ${isInputFocused ? 'pointer-events-none' : 'auto'}`}>
-                <RideMap 
-                    center={status === 'ongoing' ? (driver?.location || [CAMPUS_CENTER.lat, CAMPUS_CENTER.lng]) : (status === 'accepted' ? [KIIT_LOCATIONS.find(l => l.id === pickup)?.lat || CAMPUS_CENTER.lat, KIIT_LOCATIONS.find(l => l.id === pickup)?.lng || CAMPUS_CENTER.lng] : (userLocation || [CAMPUS_CENTER.lat, CAMPUS_CENTER.lng]))} 
-                    markers={markers} 
-                    route={currentRoute} 
-                    isOngoing={status === 'ongoing'}
-                />
+        <div className="h-[100dvh] w-full bg-[#f8fafc] overflow-hidden font-sans relative">
+            <div className="absolute inset-0 z-0">
+                <RideMap center={userLiveLocation || [CAMPUS_CENTER.lat, CAMPUS_CENTER.lng]} zoom={15} markers={markers} route={currentRoute} />
             </div>
 
-            {/* TOP NAVIGATION / STATUS BAR */}
-            <nav className="absolute top-0 left-0 right-0 p-4 z-[100] flex justify-between items-center bg-transparent pointer-events-none">
+            <nav className="absolute top-0 left-0 right-0 p-4 pt-8 lg:p-10 z-[100] flex justify-between items-center pointer-events-none">
                 <button 
-                  onClick={() => setIsMenuOpen(true)}
-                  className="p-4 bg-white/95 backdrop-blur-sm rounded-full shadow-lg pointer-events-auto active:scale-90 transition-transform"
+                    onClick={() => setIsMenuOpen(true)} 
+                    className="p-4 bg-white/90 backdrop-blur-md rounded-[20px] shadow-2xl pointer-events-auto active:scale-90 border border-slate-200/50 flex items-center justify-center"
                 >
-                    <Menu className="w-6 h-6 text-black" />
+                    <Menu className="w-6 h-6 text-violet-600" />
                 </button>
-                <div className="flex gap-2 pointer-events-auto">
-                    <div className="bg-white/95 backdrop-blur-md px-5 py-3 rounded-full shadow-lg flex items-center gap-2">
-                        <div className="w-2.5 h-2.5 bg-[#00C853] rounded-full animate-pulse" />
-                        <span className="text-[10px] font-black uppercase tracking-widest text-[#212121]">Network Live</span>
-                    </div>
-                    <button onClick={() => setShowComplaint(true)} className="bg-white/95 backdrop-blur-md px-5 py-3 rounded-full shadow-lg flex items-center gap-2 border border-red-100 text-red-500 font-black text-[10px] uppercase tracking-widest active:scale-95 transition-all">
-                        <Activity size={14} /> Support
+                <div className="flex gap-3 pointer-events-auto">
+                    {userSubscription && (
+                        <div className="bg-white/90 backdrop-blur-md px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 border border-violet-100">
+                            <Zap size={10} className="text-violet-600 fill-violet-600" />
+                            <span className="text-[9px] font-black uppercase tracking-widest text-violet-600">{userSubscription.plan} MEMBER</span>
+                        </div>
+                    )}
+                    <button 
+                        onClick={() => setShowSOS(true)} 
+                        className="bg-red-600 text-white px-6 py-4 rounded-[20px] shadow-2xl flex items-center gap-3 font-black text-[10px] uppercase tracking-widest active:scale-95 border border-red-500 shadow-red-600/20"
+                    >
+                        <AlertCircle size={14} /> SOS
                     </button>
                 </div>
             </nav>
 
-            {/* SIDEBAR OVERLAY */}
             <AnimatePresence>
                 {isMenuOpen && (
-                    <>
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setIsMenuOpen(false)} className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[2000]" />
-                        <motion.div initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }} className="fixed top-0 left-0 bottom-0 w-[280px] sm:w-[320px] bg-white z-[2001] border-r border-gray-100 flex flex-col pt-10">
-                            <div className="px-8 pb-8 border-b border-gray-100">
-                                <div className="w-16 h-16 bg-[#00C853]/10 text-[#00C853] flex items-center justify-center rounded-full mb-4">
-                                    <UserIcon size={32} />
-                                </div>
-                                <h1 className="text-2xl font-black tracking-tighter text-[#212121] truncate">{user?.displayName || user?.name || user?.email?.split('@')[0] || 'Passenger'}</h1>
-                                <p className="text-[10px] font-bold text-[#00C853] mt-1 uppercase tracking-widest">{user?.phoneNumber || user?.email || 'Verified Account'}</p>
-                            </div>
-                            <div className="space-y-1 p-4 flex-1 overflow-y-auto">
-                                {[
-                                    { icon: <Activity size={20}/>, label: 'Activity', action: () => { setView('history' as any); setSheetState('full'); setIsMenuOpen(false); } },
-                                    { icon: <Star size={20}/>, label: 'Saved Places', action: () => setIsMenuOpen(false) },
-                                    { icon: <IndianRupee size={20}/>, label: 'Payments', action: () => setIsMenuOpen(false) },
-                                    { icon: <ShieldCheck size={20}/>, label: 'Safety', action: () => { setShowSOS(true); setIsMenuOpen(false); } },
-                                ].map((item, i) => (
-                                    <button onClick={item.action} key={i} className="w-full px-5 py-4 text-left font-bold text-gray-700 flex items-center gap-4 hover:bg-gray-50 rounded-2xl transition-all">
-                                        <div className="text-gray-400">{item.icon}</div>
-                                        <span className="flex-1">{item.label}</span>
-                                        <ChevronUp className="rotate-90 w-4 h-4 text-gray-300" />
-                                    </button>
-                                ))}
-                            </div>
-                            <button onClick={() => { if(window.confirm('Disconnect from Grid?')) logout(); }} className="mt-auto m-6 py-5 bg-red-50 text-red-500 rounded-3xl flex items-center justify-center gap-3 font-black text-xs uppercase tracking-widest active:scale-95 transition-transform">
-                                <LogOut size={16} /> Disconnect
-                            </button>
-                        </motion.div>
-                    </>
+                    <motion.div initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }} className="fixed inset-y-0 left-0 w-80 bg-white z-[200] shadow-3xl p-8 flex flex-col">
+                        <header className="flex justify-between items-center mb-10">
+                            <button onClick={() => navigate('/dashboard')}><h2 className="text-2xl font-black italic tracking-tighter hover:text-violet-600 transition-colors">MEDIGO</h2></button>
+                            <button onClick={() => setIsMenuOpen(false)} className="p-2 bg-slate-50 rounded-full"><Plus className="rotate-45" /></button>
+                        </header>
+                        <div className="flex-1 space-y-2">
+                             <MenuLink icon={<UserIcon size={18}/>} label="Profile" onClick={() => navigate('/terminal')} />
+                             <MenuLink icon={<BriefcaseMedical size={18}/>} label="Services" onClick={() => navigate('/services')} />
+                             <MenuLink icon={<Clock size={18}/>} label="History" onClick={() => { setView('history'); setIsMenuOpen(false); }} />
+                              <MenuLink icon={<AlertCircle size={18}/>} label="Help" onClick={() => { setView('support'); setIsMenuOpen(false); }} />
+
+                        </div>
+                        <button onClick={logout} className="mt-auto py-5 bg-slate-900 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest">Log out</button>
+                    </motion.div>
                 )}
             </AnimatePresence>
 
-            {/* UBER MODAL BOTTOM SHEET */}
             <motion.div 
-                className="fixed bottom-0 left-0 w-full bg-white shadow-[0_-20px_60px_rgba(0,0,0,0.15)] z-[1000] rounded-t-[32px] h-[90vh] flex flex-col"
+                className="fixed bottom-0 left-0 w-full bg-white shadow-2xl z-[1000] rounded-t-[40px] h-[90vh] flex flex-col"
                 animate={sheetState}
-                variants={{
-                    collapsed: { y: '80%' },
-                    mid: { y: '35%' },
-                    full: { y: '0%' }
-                }}
-                transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                drag={isInputFocused ? false : "y"}
-                dragControls={dragControls}
-                dragListener={false}
+                variants={{ collapsed: { y: '80%' }, mid: { y: '35%' }, full: { y: '0%' } }}
+                transition={{ type: 'spring', damping: 25 }}
+                drag="y"
                 dragConstraints={{ top: 0, bottom: 0 }}
-                dragElastic={0.2}
-                onDragEnd={(e, info) => {
-                    const offset = info.offset.y;
-                    const velocity = info.velocity.y;
-                    if (offset < -50 || velocity < -500) {
-                        setSheetState(prev => prev === 'collapsed' ? 'mid' : 'full');
-                    } else if (offset > 50 || velocity > 500) {
-                        setSheetState(prev => prev === 'full' ? 'mid' : 'collapsed');
-                    }
-                }}
+                onDragEnd={(e, info) => { if (info.offset.y < -50) setSheetState('full'); else if (info.offset.y > 50) setSheetState('collapsed'); }}
             >
-                {/* Drag Handle Area */}
-                <div 
-                  className="w-full flex justify-center py-4 cursor-grab active:cursor-grabbing shrink-0" 
-                  onPointerDown={(e) => dragControls.start(e)}
-                  style={{ touchAction: "none" }}
-                  onClick={() => setSheetState(prev => prev === 'mid' ? 'full' : 'mid')}
-                >
-                    <div className="w-12 h-1.5 bg-gray-300 rounded-full" />
-                </div>
-                
-                {/* Scrollable Content inside sheet */}
-                <div className="flex-1 overflow-y-auto px-6 lg:px-10 pb-24 no-scrollbar">
-                    {/* TABS ENGINE */}
-                    {status === 'idle' && (
-                        <div className="flex bg-[#F5F5F5] p-1.5 rounded-2xl mb-8 relative">
-                            {['main', 'assistant', 'history'].map((v) => (
-                                <button 
-                                    key={v} 
-                                    onClick={() => {
-                                        setView(v as any);
-                                        setSheetState('full');
-                                    }}
-                                    className={`flex-1 py-3 text-[11px] font-black uppercase tracking-widest relative z-10 transition-colors duration-300 ${view === v ? 'text-[#00C853]' : 'text-[#757575]'}`}
-                                >
-                                    {v === 'main' ? 'Book' : v === 'assistant' ? 'Smart' : 'History'}
-                                </button>
-                            ))}
-                            <motion.div 
-                                className="absolute top-1.5 bottom-1.5 bg-white shadow-sm border border-gray-100 rounded-xl z-0"
-                                initial={false}
-                                animate={{ 
-                                    left: view === 'main' ? '6px' : view === 'assistant' ? '33.33%' : 'calc(66.66% - 2px)',
-                                    width: 'calc(33.33% - 4px)'
-                                }}
-                            />
-                        </div>
-                    )}
-
+                <div className="w-full flex justify-center py-4 cursor-grab"><div className="w-12 h-1.5 bg-slate-200 rounded-full" /></div>
+                <div className="flex-1 overflow-y-auto px-6 pb-24 no-scrollbar">
                     <AnimatePresence mode="wait">
                         {status === 'idle' && view === 'main' && (
-                            <motion.div key="booking" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }} className="space-y-6">
-                                {/* LOCATION SECTION */}
-                                <div className="space-y-3 relative z-[100]">
+                            <motion.div key="booking" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
+                                <div className="flex flex-col">
+                                    <p className="text-slate-900 font-black text-xl tracking-tighter uppercase italic">{user?.name || user?.displayName}</p>
+                                    {user?.uid?.startsWith('DEMO') && <p className="text-[7px] font-black bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full uppercase tracking-widest inline-block w-fit mt-1">Demo Mode Active</p>}
+                                </div>
+                                <div className="space-y-3">
+                                    <h3 className="text-xl font-black tracking-tight text-slate-900 px-1">Book New Service</h3>
                                     <LocationInput 
-                                        label="Pickup Point" 
+                                        label="Visit Location" 
                                         value={pickup} 
-                                        onChange={(val: string) => { setPickup(val); setSheetState('mid'); setIsInputFocused(false); }} 
-                                        icon={<div className="w-3 h-3 bg-black rounded-full shadow-[0_0_0_4px_rgba(0,0,0,0.1)]"/>} 
-                                        placeholder="Current Location"
-                                        onFocus={() => { setIsInputFocused(true); setSheetState('full'); }}
-                                        onBlur={() => {}}
-                                    />
-                                    <div className="absolute left-[30px] top-[40px] bottom-[40px] w-0.5 bg-gray-200 z-[-1]" />
-                                    <LocationInput 
-                                        label="Where to?" 
-                                        value={drop} 
-                                        onChange={(val: string) => { setDrop(val); setSheetState('mid'); setIsInputFocused(false); }} 
-                                        icon={<div className="w-3 h-3 bg-[#00C853] rounded-sm shadow-[0_0_0_4px_rgba(0,200,83,0.1)]"/>} 
-                                        placeholder="Enter Destination"
-                                        onFocus={() => { setIsInputFocused(true); setSheetState('full'); }}
-                                        onBlur={() => {}}
+                                        searchInput={searchInput}
+                                        setSearchInput={handleSearch}
+                                        searchResults={searchResults}
+                                        onSelect={selectLocation}
+                                        onCurrentLocation={handleCurrentLocation}
+                                        icon={<MapPin className={pickup === 'CURRENT_LOCATION' ? 'text-cyan-500 animate-pulse' : 'text-violet-600'} size={18}/>} 
+                                        placeholder="Search your doorstep address..."
+                                        onFocus={() => setSheetState('full')}
                                     />
                                 </div>
 
-                                {/* PRICE AND DISTANCE CARD */}
-                                {pickup && drop && distance !== '0.0' && !isInputFocused && (
-                                    <div className="bg-[#F9F9F9] p-5 rounded-3xl flex justify-between items-center border border-gray-100">
-                                        <div className="flex items-center gap-4 text-[#212121]">
-                                            <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm">
-                                                <Navigation size={18} className="text-[#00C853] rotate-45" />
-                                            </div>
-                                            <div>
-                                                <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-1">Route Info</p>
-                                                <p className="text-base font-bold">{distance} KM • <span className="text-[#00C853]">{duration} MIN</span></p>
-                                            </div>
+                                {/* AI Health Check Tool */}
+                                <div className="p-6 bg-slate-900 rounded-[2rem] text-white space-y-4">
+                                    <div className="flex items-center gap-3">
+                                        <Sparkles className="text-violet-400" size={18} />
+                                        <h4 className="text-[10px] font-black uppercase tracking-widest">AI Health Insight</h4>
+                                    </div>
+                                    <div className="relative">
+                                        <input 
+                                            value={symptoms}
+                                            onChange={(e) => setSymptoms(e.target.value)}
+                                            placeholder="Describe how you feel (e.g. Fever + cough)"
+                                            className="w-full bg-white/10 border border-white/20 rounded-xl p-4 text-xs font-bold outline-none focus:border-violet-500 transition-all pr-12"
+                                        />
+                                        <button onClick={runAIHealthCheck} className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-violet-600 rounded-lg hover:scale-110 transition-all"><ArrowRight size={14}/></button>
+                                    </div>
+                                    {aiDiagnosis && (
+                                        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className={`p-4 rounded-xl border ${aiDiagnosis.severity === 'emergency' ? 'bg-rose-500/20 border-rose-500' : 'bg-violet-500/20 border-violet-500'}`}>
+                                            <p className="text-[8px] font-black uppercase tracking-widest opacity-60 mb-1">{aiDiagnosis.type}</p>
+                                            <p className="text-xs font-bold">{aiDiagnosis.result}</p>
+                                            <button 
+                                                onClick={() => {
+                                                    if (aiDiagnosis.severity === 'emergency') setShowSOS(true);
+                                                    else if (aiDiagnosis.action === 'Book Doctor') setServiceType('doctor');
+                                                    else setServiceType('nurse');
+                                                    setSheetState('full');
+                                                }}
+                                                className="mt-3 text-[9px] font-black uppercase tracking-widest bg-white text-slate-900 px-3 py-1.5 rounded-lg flex items-center gap-2"
+                                            >
+                                                {aiDiagnosis.action} <ChevronRight size={10} />
+                                            </button>
+                                        </motion.div>
+                                    )}
+                                </div>
+
+                                {/* Recent Notifications */}
+                                {notifications.length > 0 && (
+                                    <div className="space-y-3">
+                                        <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-400 px-1">Critical Alerts</h4>
+                                        <div className="space-y-2">
+                                            {notifications.map((n, i) => (
+                                                <div 
+                                                    key={n.id} 
+                                                    data-aos="fade-left"
+                                                    data-aos-delay={i * 100}
+                                                    className="p-4 bg-white border border-slate-100 rounded-2xl flex justify-between items-center group hover:border-violet-200 transition-all">
+                                                    <div className="flex items-center gap-3">
+                                                        <div className={`w-2 h-2 rounded-full ${n.type === 'success' ? 'bg-cyan-500' : 'bg-violet-500'}`} />
+                                                        <span className="text-[11px] font-bold text-slate-700">{n.text}</span>
+                                                    </div>
+                                                    <span className="text-[8px] font-black text-slate-300 uppercase">{n.time}</span>
+                                                </div>
+                                            ))}
                                         </div>
                                     </div>
                                 )}
 
-                                {/* VEHICLE SELECTION */}
-                                {!isInputFocused && (
-                                    <div className="grid grid-cols-2 gap-4">
-                                        <VehicleCard 
-                                            type="bike" 
-                                            selected={vehicleType === 'bike'} 
-                                            onClick={() => setVehicleType('bike')}
-                                            eta={`${duration}m`}
-                                            price={`₹${Math.round(fare * 0.6)}`}
-                                            icon={<Bike size={28} />}
-                                        />
-                                        <VehicleCard 
-                                            type="car" 
-                                            selected={vehicleType === 'car'} 
-                                            onClick={() => setVehicleType('car')}
-                                            eta={`${duration}m`}
-                                            price={`₹${fare}`}
-                                            icon={<Car size={28} />}
-                                        />
-                                    </div>
-                                )}
+                                {bookingStep === 'selection' ? (
+                                    <div className="space-y-6">
+                                        <div className="flex overflow-x-auto gap-4 pb-2 no-scrollbar snap-x">
+                                            <ServiceCard type="Doctor 👨‍⚕️" selected={serviceType === 'doctor'} onClick={() => { setServiceType('doctor'); setFee(500); }} icon={<Stethoscope />} />
+                                            <ServiceCard type="Nurse 👩‍⚕️" selected={serviceType === 'nurse'} onClick={() => { setServiceType('nurse'); setFee(300); }} icon={<Activity />} />
+                                            <ServiceCard type="Lab 🧪" selected={serviceType === 'lab'} onClick={() => { setServiceType('lab'); setFee(450); }} icon={<FlaskConical />} />
+                                            <ServiceCard type="Emergency 🚨" selected={serviceType === 'emergency'} onClick={() => { setServiceType('emergency'); setFee(1000); }} icon={<AlertCircle className="text-rose-500" />} />
+                                        </div>
 
-                                {/* CTA BUTTON */}
-                                {!isInputFocused && (
-                                    <button 
-                                        onClick={handleBooking}
-                                        disabled={!pickup || !drop}
-                                        className="w-full py-[22px] bg-[#00C853] text-white rounded-[24px] font-black text-[13px] uppercase tracking-[0.2em] hover:bg-[#00E676] active:scale-[0.98] transition-all shadow-[0_10px_30px_rgba(0,200,83,0.3)] disabled:opacity-30 flex items-center justify-center gap-3 disabled:shadow-none"
-                                    >
-                                        Start Ride
-                                    </button>
+                                        <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200 flex justify-between items-center group hover:border-violet-300 transition-all">
+                                            <div>
+                                                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Estimated Fee</p>
+                                                <p className="text-3xl font-black text-slate-900">₹{fee}</p>
+                                            </div>
+                                            <div className="text-right">
+                                                <p className="text-[10px] font-black text-violet-600 uppercase tracking-widest mb-1">Verified Portal</p>
+                                                <div className="flex gap-1 justify-end"><ShieldCheck size={16} className="text-violet-500"/></div>
+                                            </div>
+                                        </div>                                         
+                                        <button 
+                                            onClick={() => setBookingStep('details')}
+                                            disabled={!pickup}
+                                            className="w-full py-6 bg-violet-600 text-white rounded-[2rem] font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-violet-500/20 active:scale-95 transition-all outline-none"
+                                        >
+                                            Book Now
+                                        </button>
+                                    </div>
+                                ) : (
+                                    <ServiceDetails 
+                                        type={serviceType} 
+                                        onConfirm={handleBooking}
+                                        onCancel={() => setBookingStep('selection')}
+                                    />
                                 )}
+                            </motion.div>
+                        )}
+
+                        {status === 'idle' && view === 'history' && (
+                            <motion.div key="history" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} className="space-y-6">
+                                <div className="flex items-center justify-between px-1">
+                                    <div className="flex items-center gap-3">
+                                        <div className="w-10 h-10 bg-violet-600 text-white rounded-xl flex items-center justify-center shadow-lg"><Clock size={20} /></div>
+                                        <h3 className="text-xl font-black tracking-tight text-slate-900 font-sans uppercase italic">History</h3>
+                                    </div>
+                                    <button onClick={() => setView('main')} className="p-3 bg-violet-50 text-violet-600 rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-violet-600 hover:text-white transition-all">New Booking</button>
+                                </div>
+                                <div className="space-y-4">
+                                    {history.length === 0 ? (
+                                        <div className="py-20 text-center opacity-20">
+                                            <Activity size={64} className="mx-auto mb-4" />
+                                            <p className="text-[10px] font-black uppercase tracking-widest">No history found</p>
+                                        </div>
+                                    ) : (
+                                        history.map((h, i) => (
+                                            <div 
+                                                key={i} 
+                                                data-aos="fade-up"
+                                                data-aos-delay={i * 100}
+                                                className="medical-card p-6 border border-slate-100 flex flex-col gap-4 group hover:border-violet-200 transition-all"
+                                            >
+                                                <div className="flex justify-between items-start">
+                                                    <div>
+                                                        <div className="flex items-center gap-2 mb-1">
+                                                            <span className="px-2 py-0.5 bg-violet-50 text-violet-600 rounded text-[7px] font-black uppercase tracking-widest">{h.type}</span>
+                                                            <span className="text-[10px] font-bold text-slate-300">#{h.id?.slice(-6)}</span>
+                                                        </div>
+                                                        <p className="text-lg font-black text-slate-900 uppercase tracking-tighter italic leading-none">{h.staff || 'Assigned Medic'}</p>
+                                                    </div>
+                                                    <div className="text-right">
+                                                        <p className="text-xl font-black text-violet-600 italic leading-none">₹{h.fee}</p>
+                                                        <p className="text-[8px] font-bold text-slate-400 mt-1 uppercase">{h.date}</p>
+                                                    </div>
+                                                </div>
+                                                <div className="flex items-center gap-2 text-[9px] font-bold text-slate-400 uppercase tracking-widest">
+                                                    <MapPin size={12} className="text-slate-300" /> {h.location}
+                                                </div>
+                                            </div>
+                                        ))
+                                    )}
+                                </div>
                             </motion.div>
                         )}
 
                         {status === 'searching' && (
-                            <motion.div key="searching" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="py-16 flex flex-col items-center">
-                                <div className="relative w-24 h-24 mb-10">
-                                    <div className="absolute inset-0 border-4 border-gray-100 rounded-full"></div>
-                                    <motion.div className="absolute inset-0 border-4 border-[#00C853] border-t-transparent rounded-full" animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: 'linear' }} />
-                                    <Search className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[#00C853]" size={32} />
+                            <motion.div key="searching" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center py-20 text-center">
+                                <div className="relative">
+                                    <div className="w-24 h-24 bg-violet-500/10 rounded-full flex items-center justify-center animate-pulse">
+                                        <Search size={40} className="text-violet-600" />
+                                    </div>
+                                    <div className="absolute inset-0 border-4 border-violet-600 border-t-transparent rounded-full animate-spin" />
                                 </div>
-                                <h2 className="text-2xl font-black tracking-tighter text-[#212121]">Finding your ride...</h2>
-                                <p className="text-xs font-bold text-gray-500 mt-2 mb-8 uppercase tracking-widest text-center px-6">Contacting nearby pilots in grid.<br/>Your Gate Pass OTP will be assigned upon pilot arrival.</p>
-
-                                <button onClick={cancelRide} className="mt-10 py-4 px-8 bg-red-50 text-red-500 rounded-full font-black text-[10px] uppercase tracking-widest active:scale-95 transition-all">Cancel Request</button>
+                                <h2 className="mt-8 text-2xl font-black uppercase tracking-tighter text-slate-900 italic">Searching...</h2>
+                                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-2">Looking for a nearby doctor or nurse...</p>
+                                
+                                <button 
+                                    onClick={() => {
+                                        socket.emit('cancel_request', { visitId });
+                                        setStatus('idle');
+                                        setVisitId(null);
+                                        showToast('REQUEST DISCARDED', 'info');
+                                    }}
+                                    className="mt-12 px-10 py-4 bg-rose-50 text-rose-600 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] border border-rose-100 hover:bg-rose-100 transition-all active:scale-95"
+                                >
+                                    Cancel
+                                </button>
                             </motion.div>
                         )}
+                        {(status === 'accepted' || status === 'en_route' || status === 'arrived') && (
+                            <motion.div key="tracking" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
+                                <div className="bg-white border-2 border-violet-600 p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+                                     <div className="absolute top-0 right-0 p-4">
+                                          <div className="bg-violet-600 text-white px-4 py-2 rounded-full font-black text-[10px] uppercase tracking-widest shadow-lg animate-pulse">
+                                              OTP: {otp}
+                                          </div>
+                                     </div>
+                                     <div className="flex items-center gap-6">
+                                          <div className="w-20 h-20 bg-violet-50 text-violet-600 rounded-3xl flex items-center justify-center shadow-inner"><UserIcon size={32}/></div>
+                                          <div>
+                                              <p className="text-[10px] font-black text-violet-500 uppercase tracking-widest mb-1">
+                                                {status === 'arrived' ? '📍 Arrived' : '✅ On the way'}
+                                              </p>
+                                              <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter">{staff?.name || 'Doctor / Nurse'}</h2>
+                                              <div className="flex items-center gap-2 mt-2">
+                                                   <div className="flex gap-0.5 text-amber-400"><Star size={12} fill="currentColor"/><Star size={12} fill="currentColor"/><Star size={12} fill="currentColor"/><Star size={12} fill="currentColor"/><Star size={12} fill="currentColor"/></div>
+                                                   <span className="text-[10px] font-bold text-slate-400">4.9 RATING</span>
+                                              </div>
+                                          </div>
+                                     </div>
 
-                        {(status === 'accepted' || status === 'ongoing') && (
-                            <motion.div key="accepted" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
-                                <div className="bg-[#F9F9F9] border border-gray-100 p-6 rounded-[2rem] flex items-center gap-5">
-                                    <div className="w-16 h-16 bg-white shadow-sm rounded-full flex items-center justify-center text-[#00C853]">
-                                        {vehicleType === 'bike' ? <Bike size={32} /> : <Car size={32} />}
-                                    </div>
-                                    <div className="flex-1">
-                                        <h3 className="text-xl font-black uppercase tracking-tight text-[#212121]">{driver?.pilot || 'Alex'}</h3>
-                                        <div className="flex items-center gap-2 mt-1">
-                                            <span className="px-2 py-1 bg-gray-200 rounded text-[9px] font-black uppercase">{driver?.plate || 'Verified'}</span>
-                                            <span className="text-sm font-bold text-gray-500 flex items-center gap-1"><Star size={12} fill="currentColor" className="text-yellow-500"/> 4.9</span>
-                                        </div>
-                                    </div>
-                                </div>
+                                     {/* Center prominent OTP for user */}
+                                     {status === 'arrived' && (
+                                         <div className="mt-6 p-4 bg-amber-50 border-2 border-amber-300 rounded-2xl text-center">
+                                             <p className="text-[9px] font-black text-amber-600 uppercase mb-2">Share this Identity Code with Medic</p>
+                                             <div className="text-4xl font-black tracking-[0.5em] text-amber-700 font-mono pl-4">
+                                                 {otp}
+                                             </div>
+                                         </div>
+                                     )}
 
-                                {status === 'accepted' && (
-                                    <div className="bg-[#E8F5E9] p-6 rounded-[2rem] flex justify-between items-center border border-[#00C853]/20">
-                                        <div>
-                                            <p className="text-[10px] font-black text-[#00C853] uppercase tracking-widest mb-1">Gate Pass OTP</p>
-                                            <p className="text-4xl font-black tracking-widest text-[#212121]">{otp}</p>
-                                        </div>
-                                        <ShieldCheck size={40} className="text-[#00C853] opacity-20" />
-                                    </div>
-                                )}
-
-                                <div className="bg-gray-50 border border-gray-100 p-6 rounded-[2rem] flex items-center gap-4">
-                                    <div className="w-12 h-12 bg-white rounded-full shadow-sm flex items-center justify-center">
-                                        <Clock className="w-5 h-5 text-[#00C853] animate-pulse" />
-                                    </div>
-                                    <div className="flex-1">
-                                        <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">
-                                            {status === 'accepted' ? 'Pilot arriving in' : 'Reaching destination in'}
-                                        </p>
-                                        <p className="text-lg font-black">{status === 'accepted' ? driverDistance : distance} KM • {duration} MINS</p>
-                                    </div>
+                                     <div className="mt-8 p-5 bg-slate-50 rounded-2xl flex justify-between items-center">
+                                          <div>
+                                               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Est. ETA</p>
+                                               <p className="text-lg font-black text-slate-900 italic">{duration} MIN</p>
+                                          </div>
+                                          <div className="w-1.5 h-10 bg-slate-200 rounded-full mx-4" />
+                                          <div className="text-right">
+                                               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Live Status</p>
+                                               <p className={`text-lg font-black uppercase ${status === 'arrived' ? 'text-green-600' : 'text-violet-600 animate-pulse'}`}>
+                                                 {status === 'arrived' ? 'At Doorstep' : 'Navigating'}
+                                               </p>
+                                          </div>
+                                     </div>
                                 </div>
 
                                 <div className="grid grid-cols-2 gap-4">
-                                    <a href={`tel:${driver?.phone || '+910000000000'}`} className="flex py-5 bg-white border border-gray-200 rounded-3xl items-center justify-center gap-3 text-[11px] font-black uppercase text-[#212121] shadow-sm active:scale-95 transition-all">
-                                        <Phone size={18} className="text-blue-500" /> Phone
+                                    <a href={`tel:${staff?.phone || '102'}`} className="flex py-5 bg-white border border-slate-200 rounded-3xl items-center justify-center gap-3 text-[11px] font-black uppercase text-slate-800 shadow-sm active:scale-95 transition-all hover:bg-cyan-50">
+                                        <Phone size={18} className="text-cyan-500" /> Call
                                     </a>
-                                    <button onClick={() => setIsChatOpen(true)} className="flex py-5 bg-white border border-gray-200 rounded-3xl items-center justify-center gap-3 text-[11px] font-black uppercase text-[#212121] shadow-sm active:scale-95 transition-all relative">
-                                        <MessageSquare size={18} className="text-[#00C853]" /> Chat
-                                        {messages.length > 0 && <span className="absolute top-4 right-[25%] w-2 h-2 bg-red-500 rounded-full animate-ping" />}
+                                    <button onClick={() => setIsChatOpen(true)} className="flex py-5 bg-white border border-slate-200 rounded-3xl items-center justify-center gap-3 text-[11px] font-black uppercase text-slate-800 shadow-sm active:scale-95 transition-all relative hover:bg-violet-50">
+                                        <MessageSquare size={18} className="text-violet-500" /> Chat
+                                        {messages.length > 0 && <span className="absolute top-4 right-[25%] w-2 h-2 bg-rose-500 rounded-full animate-ping" />}
                                     </button>
                                 </div>
-                                
-                                <button onClick={() => setCancelReasonOpen(true)} className="w-full py-4 text-[10px] font-black text-red-500 uppercase tracking-widest hover:bg-red-50 rounded-2xl transition-all">Cancel Ride</button>
-                                
-                                {status === 'ongoing' && <button onClick={() => setShowSOS(true)} className="w-full bg-red-100/50 border border-red-200 p-5 rounded-3xl text-red-600 font-black text-[11px] uppercase flex items-center justify-center gap-3"><AlertTriangle size={16} /> Emergency SOS</button>}
+
+                                <button 
+                                    onClick={() => {
+                                        socket.emit('cancel_request', { visitId });
+                                        setStatus('idle');
+                                        setVisitId(null);
+                                        showToast('SERVICE CANCELLED BY USER', 'error');
+                                    }}
+                                    className="w-full py-4 text-rose-500 font-black text-[10px] uppercase tracking-[0.2em] hover:bg-rose-50 rounded-2xl transition-all"
+                                >
+                                    ✕ Cancel
+                                </button>
                             </motion.div>
                         )}
 
-                        {/* --- ASSISTANT AND HISTORY VIEWS (MIGRATED AND POLISHED) --- */}
-                        {view === 'assistant' && (
-                            <motion.div key="assistant" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="flex flex-col gap-6">
-                                <header className="bg-[#E8F5E9] border border-[#00C853]/20 p-6 rounded-[2rem] flex items-center justify-between">
-                                    <div>
-                                        <h3 className="text-xl font-black uppercase tracking-tighter text-[#00C853]">Smart Predict</h3>
-                                        <p className="text-[10px] font-bold text-gray-500 uppercase mt-1">Autonomous Planning</p>
-                                    </div>
-                                    <Sparkles size={32} className="text-[#00C853] opacity-40" />
-                                </header>
 
-                                {smartPlan ? (
-                                    <div className="space-y-6">
-                                        <div className="bg-white border border-gray-100 p-6 rounded-[2rem] shadow-sm">
-                                            <div className="flex items-center gap-4 mb-6 pb-6 border-b border-gray-50">
-                                                <div className="p-3 bg-blue-50 text-blue-500 rounded-2xl"><Calendar size={20} /></div>
-                                                <div>
-                                                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Next Class Suggestion</p>
-                                                    <p className="text-base font-black truncate">{MOCK_SCHEDULE[0].subject}</p>
-                                                </div>
-                                            </div>
-                                            <div className="grid grid-cols-2 gap-4">
-                                                <div className="bg-gray-50 p-4 rounded-2xl">
-                                                    <p className="text-[9px] font-bold text-gray-400 uppercase mb-1">Start Time</p>
-                                                    <p className="text-sm font-black text-black">16:00</p>
-                                                </div>
-                                                <div className="bg-[#E8F5E9] p-4 rounded-2xl">
-                                                    <p className="text-[9px] font-bold text-[#00C853] uppercase mb-1">Leave By</p>
-                                                    <p className="text-sm font-black text-[#00C853]">{smartPlan.recommendedDeparture}</p>
-                                                </div>
-                                            </div>
-                                            <button 
-                                                onClick={() => {
-                                                    setDrop(MOCK_SCHEDULE[0].location.id);
-                                                    setView('main');
-                                                }}
-                                                className="w-full mt-6 py-4 bg-black text-white rounded-2xl font-black text-[11px] uppercase tracking-widest active:scale-95 transition-all"
-                                            >
-                                                Fill Route Details
-                                            </button>
+                        {status === 'ongoing' && (
+                            <motion.div key="ongoing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
+                                <div className="bg-slate-900 p-8 rounded-[2.5rem] text-white shadow-2xl relative overflow-hidden">
+                                    <div className="absolute top-0 right-0 p-6 flex items-center gap-2">
+                                        <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
+                                        <span className="text-[10px] font-black uppercase tracking-widest text-green-500">Live Session</span>
+                                    </div>
+                                    <h3 className="text-[10px] font-black uppercase tracking-widest opacity-60 mb-2">Ongoing Clinical Care</h3>
+                                    <h2 className="text-3xl font-black italic tracking-tighter uppercase mb-6">Service in Progress</h2>
+                                    <div className="flex items-center gap-4">
+                                        <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center"><Activity className="text-blue-400" /></div>
+                                        <div>
+                                            <p className="text-[10px] font-black opacity-50 uppercase tracking-widest">Medical Professional</p>
+                                            <p className="text-base font-bold uppercase">{staff?.name}</p>
                                         </div>
                                     </div>
-                                ) : <div className="py-20 text-center"><ActivityIndicator /></div>}
-                            </motion.div>
-                        )}
-
-                        {view === 'history' && (
-                            <motion.div key="history" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="flex flex-col gap-4">
-                                <h3 className="text-lg font-black uppercase tracking-tighter text-[#212121] mb-2 px-2">Past Rides</h3>
-                                {history.length > 0 ? history.map((h, i) => (
-                                    <div key={i} className="bg-white border border-gray-100 p-5 rounded-3xl flex justify-between items-center shadow-sm hover:border-gray-300 transition-colors">
-                                        <div className="flex items-center gap-4">
-                                            <div className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center text-gray-400"><MapIcon size={16} /></div>
-                                            <div>
-                                                <p className="text-xs font-black text-[#212121] uppercase w-48 truncate">{h.from} → {h.to}</p>
-                                                <p className="text-[10px] font-bold text-gray-400 uppercase mt-1">{h.date} • {h.type}</p>
-                                            </div>
-                                        </div>
-                                        <div className="text-right">
-                                            <p className="text-sm font-black">₹{h.fare}</p>
-                                            <p className="text-[9px] font-bold text-[#00C853] uppercase mt-1 flex items-center justify-end gap-1"><CheckCircle2 size={10} /> Paid</p>
-                                        </div>
-                                    </div>
-                                )) : (
-                                    <div className="text-center py-16 opacity-50"><Clock size={48} className="mx-auto mb-4 text-gray-300" /><p className="text-[10px] font-black uppercase tracking-widest">No rides yet</p></div>
-                                )}
-                            </motion.div>
-                        )}
-
-                        {view === 'receipt' as any && (
-                            <motion.div key="receipt" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-6 py-6">
-                                <div className="text-center">
-                                    <div className="w-24 h-24 bg-[#00C853] text-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-[0_10px_30px_rgba(0,200,83,0.3)]"><CheckCircle2 size={48} /></div>
-                                    <h2 className="text-3xl font-black uppercase tracking-tighter text-[#212121]">You've Arrived</h2>
-                                    <p className="text-[11px] font-bold text-gray-500 uppercase tracking-widest mt-2">{new Date().toLocaleString()}</p>
                                 </div>
-                                <div className="bg-[#F9F9F9] border border-gray-100 p-8 rounded-[2.5rem]">
-                                    <div className="flex justify-between items-center pb-6 border-b border-gray-200">
-                                        <p className="text-sm font-bold text-gray-500 uppercase">Paid Amount</p>
-                                        <p className="text-4xl font-black text-[#00C853]">₹{fare}</p>
+                                <div className="grid grid-cols-1 gap-4">
+                                    <div className="bg-violet-50 p-6 rounded-3xl border border-violet-100 flex items-center justify-between">
+                                        <div className="flex items-center gap-3">
+                                            <Clock className="text-violet-600" size={20} />
+                                            <div>
+                                                <p className="text-[10px] font-black text-violet-400 uppercase tracking-widest">Time Elapsed</p>
+                                                <p className="text-lg font-black text-slate-900">12:05 MIN</p>
+                                            </div>
+                                        </div>
+                                        <div className="p-3 bg-white rounded-2xl text-violet-600 shadow-sm"><RotateCcw size={20} /></div>
                                     </div>
-                                    <div className="pt-6 text-center">
-                                        <p className="text-[10px] font-black text-[#212121] uppercase tracking-widest mb-4">Rate your pilot</p>
-                                        <div className="flex gap-2 justify-center">
-                                            {[1,2,3,4,5].map(s => (
-                                                <button key={s} onClick={() => setRating(s)} className={`w-12 h-12 rounded-full flex items-center justify-center transition-all ${rating >= s ? 'bg-yellow-400 text-white shadow-lg' : 'bg-white border border-gray-200 text-gray-300'}`}><Star size={20} fill={rating >= s ? "currentColor" : "none"} /></button>
+                                    <div className="flex gap-4">
+                                        <button onClick={() => setIsChatOpen(true)} className="flex-1 py-5 bg-white border border-slate-200 rounded-3xl flex items-center justify-center gap-3 text-[11px] font-black uppercase text-slate-800 shadow-sm active:scale-95 transition-all">
+                                            <MessageSquare size={18} className="text-violet-500" /> Consult
+                                        </button>
+                                        <button className="flex-1 py-5 bg-white border border-slate-200 rounded-3xl flex items-center justify-center gap-3 text-[11px] font-black uppercase text-slate-800 shadow-sm active:scale-95 transition-all">
+                                            <Video size={18} className="text-rose-500" /> Call
+                                        </button>
+                                    </div>
+                                    <button 
+                                        onClick={() => {
+                                            socket.emit('cancel_request', { visitId });
+                                            setStatus('idle');
+                                            setVisitId(null);
+                                            showToast('SESSION CANCELLED', 'error');
+                                        }}
+                                        className="w-full py-4 text-rose-500 font-black text-[10px] uppercase tracking-[0.2em] hover:bg-rose-50 rounded-2xl transition-all"
+                                    >
+                                        ✕ Cancel
+                                    </button>
+                                </div>
+                            </motion.div>
+                        )}
+
+                        {status === 'completed' && (
+                            <motion.div key="completed" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col gap-8 py-10 items-center text-center">
+                                <div className="space-y-4">
+                                     <div className="w-24 h-24 bg-green-50 text-green-600 rounded-full flex items-center justify-center mx-auto shadow-xl shadow-green-500/10">
+                                          <CheckCircle2 size={48} />
+                                     </div>
+                                     <h2 className="text-3xl font-black italic tracking-tighter uppercase text-slate-900">Done</h2>
+                                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-relaxed">Your session with {staff?.name} <br/> has been finalized.</p>
+                                     <div className="w-full medical-card p-8 bg-white border-2 border-slate-100 rounded-[2.5rem]">
+                                        <p className="text-[10px] font-black text-violet-600 uppercase tracking-widest mb-6">Rate Your Experience</p>
+                                        <div className="flex justify-center gap-3 mb-8">
+                                            {[1,2,3,4,5].map(star => (
+                                                <button 
+                                                        key={star} 
+                                                        onClick={() => setRating(star)}
+                                                        className={`${rating >= star ? 'text-amber-400' : 'text-slate-200'} hover:text-amber-400 active:scale-90 transition-all`}
+                                                >
+                                                        <Star size={36} fill="currentColor" />
+                                                </button>
                                             ))}
                                         </div>
-                                    </div>
+                                        <div className="grid grid-cols-2 gap-3 mb-8">
+                                            {['Expertise', 'Hygiene', 'Punctual', 'Empathetic'].map(tag => (
+                                                <button key={tag} className="py-3 px-4 rounded-xl bg-slate-50 border border-slate-100 text-[10px] font-black uppercase text-slate-500 hover:border-violet-500 hover:text-violet-600 transition-all">{tag}</button>
+                                            ))}
+                                        </div>
+                                        <textarea className="w-full bg-slate-50 border border-slate-100 rounded-2xl p-4 text-sm font-bold outline-none focus:border-violet-500 transition-all min-h-[100px]" placeholder="Add a public review (Optional)..." />
+                                        <button onClick={() => setStatus('idle')} className="w-full mt-6 py-5 bg-violet-600 text-white rounded-2xl font-black text-[11px] uppercase tracking-widest shadow-xl shadow-violet-500/20 active:scale-95 transition-all">Done</button>
+                                     </div>
                                 </div>
-                                <button onClick={() => { setView('main'); setStatus('idle'); setRideId(null); setDriver(null); setRating(0); }} className="w-full mt-4 py-5 bg-black text-white rounded-[2rem] font-black text-xs uppercase tracking-widest active:scale-95 transition-all">Done</button>
                             </motion.div>
                         )}
                     </AnimatePresence>
                 </div>
             </motion.div>
 
-            {/* FULL SCREEN MODALS */}
             <AnimatePresence>
-                {isCalling && (
-                    <motion.div className="fixed inset-0 z-[6000] bg-[#111111] text-white flex flex-col items-center justify-center p-10">
-                        <div className="w-32 h-32 bg-[#00C853]/20 rounded-full flex items-center justify-center mb-10 relative">
-                            <div className="absolute inset-0 border-2 border-[#00C853] rounded-full animate-ping opacity-50" />
-                            <Phone size={48} className="text-[#00C853]" />
-                        </div>
-                        <h2 className="text-3xl font-black uppercase tracking-tighter">{driver?.pilot || 'Alex'}</h2>
-                        <p className="text-sm font-bold text-gray-400 mt-2">Calling...</p>
-                        <a href={`tel:${driver?.phone || '+910000000000'}`} onClick={() => setIsCalling(false)} className="mt-20 px-8 py-4 bg-blue-500 rounded-full font-black text-sm uppercase tracking-widest shadow-lg flex items-center gap-3"><Phone size={24} /> Dial Number</a>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
-            <AnimatePresence>
-                {cancelReasonOpen && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[6000] bg-black/60 flex flex-col justify-end p-2">
-                        <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} className="bg-white rounded-[32px] p-6 lg:p-10 shadow-2xl relative">
-                            <h2 className="text-2xl font-black uppercase tracking-tighter mb-6 underline decoration-red-500 decoration-4 underline-offset-4">Why Cancel?</h2>
-                            <div className="space-y-3">
-                                {["Driver requested extra cash", "Driver is not moving", "Changed my mind", "Wait time is too long"].map((rsn, idx) => (
-                                    <button 
-                                        key={idx} 
-                                        onClick={() => {
-                                            cancelRide();
-                                            setCancelReasonOpen(false);
-                                        }}
-                                        className="w-full text-left px-7 py-5 bg-slate-50 border border-slate-200 rounded-[2rem] font-black text-[13px] uppercase tracking-tighter text-slate-800 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-600 transition-all active:scale-98 shadow-sm"
-                                    >
-                                        {rsn}
-                                    </button>
-                                ))}
+                {showSOS && (
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[6000] bg-rose-600 flex items-center justify-center p-8">
+                        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10" />
+                        <div className="z-10 text-center max-w-md w-full">
+                            <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ repeat: Infinity, duration: 1 }} className="w-32 h-32 bg-white rounded-full flex items-center justify-center mx-auto mb-10 shadow-3xl shadow-white/20">
+                                <AlertTriangle size={64} className="text-rose-600" />
+                            </motion.div>
+                            <h2 className="text-5xl font-black text-white italic tracking-tighter uppercase mb-4 leading-none">SOS</h2>
+                            <p className="text-rose-100 text-[10px] font-black uppercase tracking-[0.3em] mb-12">Emergency help</p>
+                            
+                            <div className="space-y-4">
+                                <button 
+                                    onClick={triggerSOS}
+                                    disabled={isSOSLoading}
+                                    className="w-full bg-white text-rose-600 py-6 rounded-2xl font-black text-xs uppercase tracking-[0.2em] shadow-2xl active:scale-95 transition-all flex items-center justify-center gap-4"
+                                >
+                                    {isSOSLoading ? <div className="w-4 h-4 border-2 border-rose-600 border-t-transparent rounded-full animate-spin" /> : <Zap size={18} />}
+                                    Call Emergency
+                                </button>
+                                <button onClick={() => setShowSOS(false)} className="w-full bg-rose-700 text-rose-200 py-5 rounded-2xl font-black text-[10px] uppercase tracking-widest border border-rose-500/30">Cancel</button>
                             </div>
-                            <button onClick={() => setCancelReasonOpen(false)} className="w-full mt-6 py-5 bg-black text-white rounded-full font-black text-xs uppercase tracking-[0.2em] shadow-xl active:scale-95 transition-all">Keep Ride</button>
-                        </motion.div>
+
+                            <div className="mt-12 p-6 bg-rose-700/30 rounded-3xl border border-rose-400/20">
+                                <p className="text-rose-100 text-[9px] font-bold leading-relaxed uppercase tracking-[0.1em]">Help will be sent to your location immediately.</p>
+                            </div>
+                        </div>
                     </motion.div>
                 )}
             </AnimatePresence>
 
             <AnimatePresence>
                 {isChatOpen && (
-                    <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ type: 'spring', damping: 25, stiffness: 200 }} className="fixed inset-0 bg-white z-[5500] flex flex-col">
-                        <header className="p-6 border-b border-gray-100 flex items-center justify-between bg-white/90 backdrop-blur-md sticky top-0">
-                            <div className="flex items-center gap-4">
-                                <button onClick={() => setIsChatOpen(false)} className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center active:scale-95"><X size={20}/></button>
-                                <div>
-                                    <h3 className="text-lg font-black uppercase tracking-tighter">{driver?.pilot || 'Pilot'}</h3>
-                                    <p className="text-[10px] font-bold text-[#00C853] uppercase tracking-widest">Online</p>
-                                </div>
-                            </div>
+                    <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} className="fixed inset-0 bg-white z-[5500] flex flex-col p-6">
+                        <header className="flex justify-between items-center mb-6 pt-10">
+                             <h3 className="font-black text-xl uppercase italic">Chat with Pro</h3>
+                             <button onClick={() => setIsChatOpen(false)}><X/></button>
                         </header>
-                        <div className="flex-1 overflow-y-auto p-6 space-y-4 no-scrollbar bg-[#F9F9F9]">
-                            <div className="text-center"><span className="px-3 py-1 bg-gray-200 rounded-full text-[10px] font-bold text-gray-500 uppercase">Chat Secured</span></div>
+                        <div className="flex-1 overflow-y-auto space-y-4">
                             {messages.map((m, i) => (
-                                <div key={i} className={`flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
-                                    <div className={`max-w-[75%] p-4 rounded-[20px] text-[13px] font-bold ${m.sender === 'user' ? 'bg-[#00C853] text-white rounded-br-sm shadow-md' : 'bg-gray-200 text-gray-900 rounded-bl-sm shadow-sm'}`}>
-                                        {m.message}
-                                    </div>
+                                <div key={i} className={`flex ${m.sender === 'patient' ? 'justify-end' : 'justify-start'}`}>
+                                    <div className={`p-4 rounded-2xl max-w-[85%] font-bold text-sm ${m.sender === 'patient' ? 'bg-violet-600 text-white' : 'bg-slate-100 text-slate-800'}`}>{m.message}</div>
                                 </div>
                             ))}
-                            <div ref={chatEndRef} />
                         </div>
-                        <div className="px-4 py-2 flex gap-2 overflow-x-auto no-scrollbar border-t border-gray-100 bg-white shadow-sm shrink-0">
-                            {["I'm waiting at pickup", "Where are you?", "Okay", "On my way"].map((qr, idx) => (
-                                <button key={idx} onClick={() => sendQuickReply(qr)} className="whitespace-nowrap px-4 py-2 bg-gray-100 rounded-full text-[11px] font-bold text-gray-600 hover:bg-gray-200 active:scale-95">{qr}</button>
-                            ))}
-                        </div>
-                        <form onSubmit={handleSendMessage} className="p-4 bg-white flex gap-3 pb-8 shrink-0">
-                            <input value={newMessage} onChange={e => setNewMessage(e.target.value)} className="flex-1 bg-gray-100 px-6 py-4 rounded-full outline-none font-bold text-sm placeholder:text-gray-400" placeholder="Type a message..." />
-                            <button className="w-14 h-14 bg-[#00C853] text-white rounded-full flex items-center justify-center shrink-0 active:scale-90 transition-transform"><Send size={20} /></button>
+                        <form onSubmit={handleSendMessage} className="mt-4 flex gap-2 pb-6">
+                             <input value={newMessage} onChange={e => setNewMessage(e.target.value)} className="flex-1 bg-slate-100 p-4 rounded-2xl outline-none font-bold text-sm" placeholder="Type a message..." />
+                             <button className="p-4 bg-violet-600 text-white rounded-2xl"><Send/></button>
                         </form>
                     </motion.div>
                 )}
             </AnimatePresence>
 
             <AnimatePresence>
-                {showSOS && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[7000] flex items-center justify-center p-6 pb-20 bg-black/80 backdrop-blur-sm">
-                        <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} className="bg-white w-full max-w-sm p-8 rounded-[2.5rem] text-center shadow-2xl relative overflow-hidden">
-                            <div className="absolute top-0 left-0 w-full h-2 bg-red-500 animate-pulse" />
-                            <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6 text-red-500"><AlertTriangle size={36} /></div>
-                            <h2 className="text-2xl font-black uppercase tracking-tighter text-[#212121]">Emergency SOS</h2>
-                            <p className="text-sm font-bold text-gray-500 mt-3 mb-8">This will immediately alert Campus Security and broadcast your live location.</p>
-                            <button onClick={triggerSOS} disabled={isSOSLoading} className="w-full py-5 bg-red-500 text-white rounded-[20px] font-black uppercase tracking-widest hover:bg-red-600 active:scale-95 transition-transform shadow-[0_10px_30px_rgba(239,68,68,0.3)] mb-4 disabled:opacity-50">
-                                {isSOSLoading ? 'Triggering...' : 'Trigger Alarm'}
-                            </button>
-                            <button onClick={() => setShowSOS(false)} className="text-xs font-bold text-gray-400 hover:text-gray-600 uppercase tracking-widest">Cancel</button>
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
-            <AnimatePresence>
-                {showComplaint && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[7000] flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm">
-                        <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} className="bg-white w-full max-w-sm p-8 rounded-[2.5rem] shadow-2xl">
-                            <h2 className="text-2xl font-black uppercase tracking-tighter text-[#212121]">Log Complaint</h2>
-                            <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mt-2 mb-6">Describe the issue for Admin review</p>
-                            <textarea 
-                                value={complaintText}
-                                onChange={e => setComplaintText(e.target.value)}
-                                className="w-full h-40 bg-slate-50 border-2 border-slate-200 rounded-[2rem] p-6 text-[15px] font-black italic tracking-tight text-slate-900 outline-none focus:border-[#00C853] transition-all mb-6 resize-none shadow-inner"
-                                placeholder="Example: Driver asked for extra money..."
-                            />
-                            <button onClick={submitComplaint} className="w-full py-5 bg-black text-white rounded-[20px] font-black uppercase tracking-widest active:scale-95 transition-transform shadow-xl mb-4">Submit Report</button>
-                            <button onClick={() => setShowComplaint(false)} className="w-full text-xs font-bold text-gray-400 uppercase tracking-widest">Maybe Later</button>
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
-            <AnimatePresence>
                 {toast && (
-                    <motion.div initial={{ y: -50, opacity: 0 }} animate={{ y: 20, opacity: 1 }} exit={{ y: -50, opacity: 0 }} className="fixed top-20 left-0 right-0 z-[9999] flex justify-center pointer-events-none px-6">
-                        <div className={`px-6 py-4 rounded-2xl shadow-2xl font-black text-[11px] uppercase tracking-widest flex items-center gap-3 border ${toast.type === 'error' ? 'bg-rose-500 text-white border-rose-400' : 'bg-slate-900 text-white border-slate-700'}`}>
-                            {toast.type === 'error' ? <AlertTriangle size={16} /> : <CheckCircle2 size={16} />}
-                            {toast.message}
-                        </div>
+                    <motion.div initial={{ y: -60 }} animate={{ y: 20 }} exit={{ y: -60 }} className="fixed top-0 left-0 right-0 z-[9999] flex justify-center pointer-events-none">
+                        <div className="bg-slate-900 text-white px-6 py-3 rounded-full font-bold text-xs uppercase tracking-widest shadow-xl">{toast.message}</div>
                     </motion.div>
                 )}
             </AnimatePresence>
@@ -845,118 +914,33 @@ export default function UserDashboard() {
     );
 }
 
-// ---------------- SUB COMPONENTS ---------------- //
-
-function LocationInput({ label, value, onChange, icon, placeholder, onFocus, onBlur }: any) {
-    const [isAutocompleteOpen, setIsAutocompleteOpen] = useState(false);
-    const selectedLoc = KIIT_LOCATIONS.find(l => l.id === value);
-    const containerRef = useRef<HTMLDivElement>(null);
-
-    // Close autocomplete when clicking outside
-    useEffect(() => {
-        function handleClickOutside(event: MouseEvent) {
-            if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
-                setIsAutocompleteOpen(false);
-                onBlur();
-            }
-        }
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => document.removeEventListener("mousedown", handleClickOutside);
-    }, [onBlur]);
-
+function LocationInput({ icon, placeholder, value, searchInput, setSearchInput, searchResults, onSelect, onCurrentLocation, onFocus }: any) {
     return (
-        <div className="flex flex-col relative" ref={containerRef}>
-            <div className={`flex items-center gap-4 p-4 bg-white border ${isAutocompleteOpen ? 'border-[#00C853] shadow-[0_0_0_4px_rgba(0,200,83,0.05)]' : 'border-gray-200'} rounded-2xl transition-all`}>
-                <div className="shrink-0">{icon}</div>
-                <div className="flex-1 pr-6">
-                    <p className="text-[9px] font-bold text-gray-400 uppercase tracking-[0.1em] mb-0.5">{label}</p>
-                    <input 
-                      className="w-full font-black text-[13px] uppercase tracking-tighter text-[#212121] outline-none bg-transparent placeholder:text-gray-300" 
-                      value={selectedLoc?.name || ''} 
-                      placeholder={placeholder}
-                      readOnly
-                      onClick={() => {
-                          setIsAutocompleteOpen(true);
-                          onFocus();
-                      }}
-                    />
-                </div>
-                {value && (
-                    <button 
-                        onClick={(e) => { e.stopPropagation(); onChange(''); }}
-                        className="absolute right-4 w-6 h-6 bg-gray-100 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-200"
-                    >
-                        <X size={12} />
-                    </button>
-                )}
-            </div>
-
-            <AnimatePresence>
-                {isAutocompleteOpen && (
-                    <motion.div 
-                        initial={{ opacity: 0, height: 0 }} 
-                        animate={{ opacity: 1, height: 'auto' }} 
-                        exit={{ opacity: 0, height: 0 }}
-                        className="overflow-hidden mt-1"
-                    >
-                        <div className="bg-white border border-gray-100 rounded-2xl shadow-inner max-h-52 overflow-y-auto no-scrollbar">
-                            {KIIT_LOCATIONS.map(loc => (
-                                <button 
-                                    key={loc.id} 
-                                    onClick={() => { onChange(loc.id); setIsAutocompleteOpen(false); onBlur(); }}
-                                    className={`w-full text-left px-5 py-4 border-b border-gray-50 text-[11px] font-black uppercase tracking-widest transition-all focus:outline-none flex items-center gap-3 ${value === loc.id ? 'bg-[#E8F5E9] text-[#00C853]' : 'bg-transparent text-gray-600 hover:bg-gray-50'}`}
-                                >
-                                    <MapPin size={14} className={value === loc.id ? 'text-[#00C853]' : 'text-gray-400'} />
-                                    {loc.name}
-                                </button>
-                            ))}
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </div>
-    );
-}
-
-function VehicleCard({ type, selected, onClick, eta, price, icon }: any) {
-    return (
-        <motion.button 
-            onClick={onClick}
-            whileTap={{ scale: 0.95 }}
-            className={`p-4 rounded-3xl border-2 transition-all flex flex-col gap-3 relative overflow-hidden text-left ${selected ? 'bg-[#E8F5E9] border-[#00C853] shadow-[0_8px_20px_rgba(0,200,83,0.15)]' : 'bg-[#F9F9F9] border-transparent'}`}
-        >
-            <div className="flex justify-between items-start w-full">
-                <div className={`p-2 rounded-xl transition-colors ${selected ? 'bg-[#00C853] text-white' : 'bg-white shadow-sm text-gray-600'}`}>
-                    {icon}
-                </div>
-                <div className="text-right">
-                    <p className={`text-base font-black ${selected ? 'text-[#00C853]' : 'text-[#212121]'}`}>{price}</p>
-                </div>
-            </div>
-            
-            <div>
-                <p className={`text-xs font-black uppercase tracking-tight ${selected ? 'text-[#212121]' : 'text-gray-500'}`}>EV {type}</p>
-                <p className={`text-[10px] font-bold uppercase mt-0.5 flex items-center gap-1 ${selected ? 'text-[#00C853]' : 'text-gray-400'}`}>
-                    <Clock size={10} /> Drop in {eta}
-                </p>
-            </div>
-            
-            {/* selected ring indicator */}
-            {selected && <div className="absolute top-4 right-4 w-1.5 h-1.5 rounded-full bg-[#00C853]" />}
-        </motion.button>
-    );
-}
-
-function ActivityIndicator() {
-    return (
-        <div className="relative w-20 h-20">
-            <motion.div className="absolute inset-0 border-4 border-[#00C853]/10 rounded-full" />
-            <motion.div 
-               className="absolute inset-0 border-[5px] border-[#00C853] rounded-full border-t-transparent border-l-transparent"
-               animate={{ rotate: 360 }}
-               transition={{ duration: 1.2, repeat: Infinity, ease: 'linear' }}
+        <div className="relative">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">{icon}</div>
+            <input 
+                onFocus={onFocus}
+                value={searchInput} 
+                onChange={(e) => setSearchInput(e.target.value)} 
+                placeholder={placeholder}
+                className="w-full bg-slate-100 p-5 pl-12 rounded-2xl outline-none font-bold text-sm"
             />
-            <Activity className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[#00C853] w-8 h-8" />
+            {searchResults?.length > 0 && (
+                <div className="absolute top-full left-0 right-0 bg-white shadow-xl rounded-2xl mt-2 overflow-hidden z-[50]">
+                    {searchResults.map((item: any) => (
+                        <button key={item.place_id} onClick={() => onSelect(item)} className="w-full text-left p-4 hover:bg-violet-50 border-b border-slate-50 last:border-0 font-bold text-sm text-slate-600">{item.display_name}</button>
+                    ))}
+                </div>
+            )}
         </div>
+    );
+}
+
+function ServiceCard({ type, selected, onClick, icon }: any) {
+    return (
+        <button onClick={onClick} className={`flex-shrink-0 min-w-[140px] snap-start p-6 rounded-3xl border-2 flex flex-col items-center gap-2 transition-all ${selected ? 'border-violet-600 bg-violet-50 text-violet-600 shadow-lg shadow-violet-500/20' : 'border-slate-100 text-slate-400 hover:border-slate-200'}`}>
+            <div className={`p-3 rounded-xl ${selected ? 'bg-violet-600 text-white' : 'bg-slate-50 text-slate-600'}`}>{icon}</div>
+            <span className="text-[10px] font-black uppercase tracking-widest whitespace-nowrap">{type}</span>
+        </button>
     );
 }

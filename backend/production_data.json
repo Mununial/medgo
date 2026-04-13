@@ -1,0 +1,3448 @@
+{
+  "providers": [
+    {
+      "id": "DOC-001",
+      "name": "Dr. Sunita Jena",
+      "role": "doctor",
+      "location": {
+        "lat": 20.2802,
+        "lng": 85.7556
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.2,
+      "experience": 3,
+      "specialization": "Neurologist",
+      "phone": "9949043295"
+    },
+    {
+      "id": "DOC-002",
+      "name": "Dr. Vikram Sharma",
+      "role": "doctor",
+      "location": {
+        "lat": 20.2844,
+        "lng": 85.8597
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.2,
+      "experience": 14,
+      "specialization": "Pediatrician",
+      "phone": "9842864762"
+    },
+    {
+      "id": "DOC-003",
+      "name": "Dr. Ananya Gupta",
+      "role": "doctor",
+      "location": {
+        "lat": 20.347,
+        "lng": 85.8857
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.8,
+      "experience": 12,
+      "specialization": "Dermatologist",
+      "phone": "9728847027"
+    },
+    {
+      "id": "DOC-004",
+      "name": "Dr. Rajesh Sethi",
+      "role": "doctor",
+      "location": {
+        "lat": 20.352,
+        "lng": 85.8649
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.7,
+      "experience": 6,
+      "specialization": "Pediatrician",
+      "phone": "9699262599"
+    },
+    {
+      "id": "DOC-005",
+      "name": "Dr. Meena Nayak",
+      "role": "doctor",
+      "location": {
+        "lat": 20.3069,
+        "lng": 85.8949
+      },
+      "status": "offline",
+      "available": true,
+      "rating": 4.5,
+      "experience": 6,
+      "specialization": "Psychiatrist",
+      "phone": "9600150731"
+    },
+    {
+      "id": "DOC-006",
+      "name": "Dr. Santosh Patel",
+      "role": "doctor",
+      "location": {
+        "lat": 20.2568,
+        "lng": 85.8525
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.5,
+      "experience": 3,
+      "specialization": "ENT Specialist",
+      "phone": "9441446165"
+    },
+    {
+      "id": "DOC-007",
+      "name": "Dr. Priya Verma",
+      "role": "doctor",
+      "location": {
+        "lat": 20.2256,
+        "lng": 85.8196
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.3,
+      "experience": 10,
+      "specialization": "Neurologist",
+      "phone": "9192758484"
+    },
+    {
+      "id": "DOC-008",
+      "name": "Dr. Amit Mishra",
+      "role": "doctor",
+      "location": {
+        "lat": 20.2682,
+        "lng": 85.8515
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.4,
+      "experience": 10,
+      "specialization": "Dermatologist",
+      "phone": "9137553071"
+    },
+    {
+      "id": "DOC-009",
+      "name": "Dr. Divya Reddy",
+      "role": "doctor",
+      "location": {
+        "lat": 20.3296,
+        "lng": 85.7444
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.6,
+      "experience": 13,
+      "specialization": "ENT Specialist",
+      "phone": "9566773766"
+    },
+    {
+      "id": "DOC-010",
+      "name": "Dr. Rahul Kapoor",
+      "role": "doctor",
+      "location": {
+        "lat": 20.3414,
+        "lng": 85.7789
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.2,
+      "experience": 13,
+      "specialization": "Cardiologist",
+      "phone": "9322983844"
+    },
+    {
+      "id": "DOC-011",
+      "name": "Dr. Sneha Malhotra",
+      "role": "doctor",
+      "location": {
+        "lat": 20.3035,
+        "lng": 85.8702
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.1,
+      "experience": 7,
+      "specialization": "Orthopedic",
+      "phone": "9932137256"
+    },
+    {
+      "id": "DOC-012",
+      "name": "Dr. Deepak Sinha",
+      "role": "doctor",
+      "location": {
+        "lat": 20.2175,
+        "lng": 85.8679
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.8,
+      "experience": 7,
+      "specialization": "Pediatrician",
+      "phone": "9901168534"
+    },
+    {
+      "id": "DOC-013",
+      "name": "Dr. Kavita Choudhury",
+      "role": "doctor",
+      "location": {
+        "lat": 20.2538,
+        "lng": 85.7771
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.7,
+      "experience": 6,
+      "specialization": "Orthopedic",
+      "phone": "9167245864"
+    },
+    {
+      "id": "DOC-014",
+      "name": "Dr. Sanjay Das",
+      "role": "doctor",
+      "location": {
+        "lat": 20.3576,
+        "lng": 85.7996
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.6,
+      "experience": 9,
+      "specialization": "Neurologist",
+      "phone": "9955919702"
+    },
+    {
+      "id": "DOC-015",
+      "name": "Dr. Pooja Dutta",
+      "role": "doctor",
+      "location": {
+        "lat": 20.3063,
+        "lng": 85.8143
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.6,
+      "experience": 5,
+      "specialization": "Cardiologist",
+      "phone": "9422786720"
+    },
+    {
+      "id": "DOC-016",
+      "name": "Dr. Rohan Banerjee",
+      "role": "doctor",
+      "location": {
+        "lat": 20.2573,
+        "lng": 85.8805
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.9,
+      "experience": 12,
+      "specialization": "General Physician",
+      "phone": "9166288243"
+    },
+    {
+      "id": "DOC-017",
+      "name": "Dr. Swati Patil",
+      "role": "doctor",
+      "location": {
+        "lat": 20.3188,
+        "lng": 85.856
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.8,
+      "experience": 13,
+      "specialization": "Cardiologist",
+      "phone": "9120932059"
+    },
+    {
+      "id": "DOC-018",
+      "name": "Dr. Vijay Kulkarni",
+      "role": "doctor",
+      "location": {
+        "lat": 20.2963,
+        "lng": 85.8763
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.4,
+      "experience": 5,
+      "specialization": "Neurologist",
+      "phone": "9276847924"
+    },
+    {
+      "id": "DOC-019",
+      "name": "Dr. Neha Naidu",
+      "role": "doctor",
+      "location": {
+        "lat": 20.306,
+        "lng": 85.8972
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.7,
+      "experience": 12,
+      "specialization": "Orthopedic",
+      "phone": "9231325319"
+    },
+    {
+      "id": "DOC-020",
+      "name": "Dr. Alok Shetty",
+      "role": "doctor",
+      "location": {
+        "lat": 20.2354,
+        "lng": 85.8862
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.8,
+      "experience": 14,
+      "specialization": "Neurologist",
+      "phone": "9931799148"
+    },
+    {
+      "id": "DOC-021",
+      "name": "Dr. Ritu Pillai",
+      "role": "doctor",
+      "location": {
+        "lat": 20.3556,
+        "lng": 85.8662
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.4,
+      "experience": 13,
+      "specialization": "Dermatologist",
+      "phone": "9303776830"
+    },
+    {
+      "id": "DOC-022",
+      "name": "Dr. Manish Menon",
+      "role": "doctor",
+      "location": {
+        "lat": 20.2568,
+        "lng": 85.8373
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.3,
+      "experience": 8,
+      "specialization": "Orthopedic",
+      "phone": "9683284553"
+    },
+    {
+      "id": "DOC-023",
+      "name": "Dr. Shalini Bose",
+      "role": "doctor",
+      "location": {
+        "lat": 20.2426,
+        "lng": 85.7679
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.3,
+      "experience": 5,
+      "specialization": "Orthopedic",
+      "phone": "9166954224"
+    },
+    {
+      "id": "DOC-024",
+      "name": "Dr. Gaurav Ray",
+      "role": "doctor",
+      "location": {
+        "lat": 20.3613,
+        "lng": 85.7639
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.6,
+      "experience": 10,
+      "specialization": "Dermatologist",
+      "phone": "9195815544"
+    },
+    {
+      "id": "DOC-025",
+      "name": "Dr. Aditi Desai",
+      "role": "doctor",
+      "location": {
+        "lat": 20.2311,
+        "lng": 85.8666
+      },
+      "status": "offline",
+      "available": true,
+      "rating": 4.6,
+      "experience": 6,
+      "specialization": "Pediatrician",
+      "phone": "9911216213"
+    },
+    {
+      "id": "DOC-026",
+      "name": "Dr. Prateek Rao",
+      "role": "doctor",
+      "location": {
+        "lat": 20.3801,
+        "lng": 85.8163
+      },
+      "status": "offline",
+      "available": true,
+      "rating": 4.3,
+      "experience": 13,
+      "specialization": "Neurologist",
+      "phone": "9306041275"
+    },
+    {
+      "id": "DOC-027",
+      "name": "Dr. Komal Singh",
+      "role": "doctor",
+      "location": {
+        "lat": 20.2454,
+        "lng": 85.8747
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.7,
+      "experience": 11,
+      "specialization": "Pediatrician",
+      "phone": "9063387218"
+    },
+    {
+      "id": "DOC-028",
+      "name": "Dr. Abhishek Iyer",
+      "role": "doctor",
+      "location": {
+        "lat": 20.2939,
+        "lng": 85.7529
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.4,
+      "experience": 13,
+      "specialization": "Cardiologist",
+      "phone": "9324977371"
+    },
+    {
+      "id": "DOC-029",
+      "name": "Dr. Ishani Patra",
+      "role": "doctor",
+      "location": {
+        "lat": 20.2602,
+        "lng": 85.7726
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.8,
+      "experience": 7,
+      "specialization": "Psychiatrist",
+      "phone": "9442875835"
+    },
+    {
+      "id": "DOC-030",
+      "name": "Dr. Arjun Mohanty",
+      "role": "doctor",
+      "location": {
+        "lat": 20.3465,
+        "lng": 85.7623
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.4,
+      "experience": 7,
+      "specialization": "ENT Specialist",
+      "phone": "9094228244"
+    },
+    {
+      "id": "NURSE-001",
+      "name": "Nurse Sneha Malhotra",
+      "role": "nurse",
+      "location": {
+        "lat": 20.3234,
+        "lng": 85.7523
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.6,
+      "experience": 4,
+      "specialization": "Home Injection Specialist",
+      "phone": "8822676377"
+    },
+    {
+      "id": "NURSE-002",
+      "name": "Nurse Deepak Sinha",
+      "role": "nurse",
+      "location": {
+        "lat": 20.2733,
+        "lng": 85.8599
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.7,
+      "experience": 5,
+      "specialization": "Post-Op Recovery",
+      "phone": "8330745649"
+    },
+    {
+      "id": "NURSE-003",
+      "name": "Nurse Kavita Choudhury",
+      "role": "nurse",
+      "location": {
+        "lat": 20.2448,
+        "lng": 85.8573
+      },
+      "status": "offline",
+      "available": true,
+      "rating": 4.7,
+      "experience": 6,
+      "specialization": "Wound Care",
+      "phone": "8886695869"
+    },
+    {
+      "id": "NURSE-004",
+      "name": "Nurse Sanjay Das",
+      "role": "nurse",
+      "location": {
+        "lat": 20.3115,
+        "lng": 85.8259
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.9,
+      "experience": 13,
+      "specialization": "Post-Op Recovery",
+      "phone": "8833141425"
+    },
+    {
+      "id": "NURSE-005",
+      "name": "Nurse Pooja Dutta",
+      "role": "nurse",
+      "location": {
+        "lat": 20.2766,
+        "lng": 85.8877
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.5,
+      "experience": 13,
+      "specialization": "Geriatric Care",
+      "phone": "8911124504"
+    },
+    {
+      "id": "NURSE-006",
+      "name": "Nurse Rohan Banerjee",
+      "role": "nurse",
+      "location": {
+        "lat": 20.2501,
+        "lng": 85.7676
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.3,
+      "experience": 9,
+      "specialization": "Home Injection Specialist",
+      "phone": "8718320652"
+    },
+    {
+      "id": "NURSE-007",
+      "name": "Nurse Swati Patil",
+      "role": "nurse",
+      "location": {
+        "lat": 20.3619,
+        "lng": 85.7906
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.6,
+      "experience": 6,
+      "specialization": "Post-Op Recovery",
+      "phone": "8069281068"
+    },
+    {
+      "id": "NURSE-008",
+      "name": "Nurse Vijay Kulkarni",
+      "role": "nurse",
+      "location": {
+        "lat": 20.2441,
+        "lng": 85.8317
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.1,
+      "experience": 6,
+      "specialization": "Home Injection Specialist",
+      "phone": "8567349520"
+    },
+    {
+      "id": "NURSE-009",
+      "name": "Nurse Neha Naidu",
+      "role": "nurse",
+      "location": {
+        "lat": 20.3376,
+        "lng": 85.882
+      },
+      "status": "offline",
+      "available": true,
+      "rating": 4.6,
+      "experience": 5,
+      "specialization": "Home Injection Specialist",
+      "phone": "8519778703"
+    },
+    {
+      "id": "NURSE-010",
+      "name": "Nurse Alok Shetty",
+      "role": "nurse",
+      "location": {
+        "lat": 20.2682,
+        "lng": 85.8275
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.3,
+      "experience": 12,
+      "specialization": "Wound Care",
+      "phone": "8149750385"
+    },
+    {
+      "id": "NURSE-011",
+      "name": "Nurse Ritu Pillai",
+      "role": "nurse",
+      "location": {
+        "lat": 20.2569,
+        "lng": 85.7971
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.6,
+      "experience": 5,
+      "specialization": "Wound Care",
+      "phone": "8730601433"
+    },
+    {
+      "id": "NURSE-012",
+      "name": "Nurse Manish Menon",
+      "role": "nurse",
+      "location": {
+        "lat": 20.3202,
+        "lng": 85.7888
+      },
+      "status": "offline",
+      "available": true,
+      "rating": 4.2,
+      "experience": 3,
+      "specialization": "Home Injection Specialist",
+      "phone": "8236622977"
+    },
+    {
+      "id": "NURSE-013",
+      "name": "Nurse Shalini Bose",
+      "role": "nurse",
+      "location": {
+        "lat": 20.2613,
+        "lng": 85.9062
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.6,
+      "experience": 6,
+      "specialization": "Maternity Care",
+      "phone": "8143658621"
+    },
+    {
+      "id": "NURSE-014",
+      "name": "Nurse Gaurav Ray",
+      "role": "nurse",
+      "location": {
+        "lat": 20.2419,
+        "lng": 85.884
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.9,
+      "experience": 4,
+      "specialization": "Maternity Care",
+      "phone": "8634600163"
+    },
+    {
+      "id": "NURSE-015",
+      "name": "Nurse Aditi Desai",
+      "role": "nurse",
+      "location": {
+        "lat": 20.3056,
+        "lng": 85.9037
+      },
+      "status": "offline",
+      "available": true,
+      "rating": 4.1,
+      "experience": 4,
+      "specialization": "Wound Care",
+      "phone": "8397544478"
+    },
+    {
+      "id": "NURSE-016",
+      "name": "Nurse Prateek Rao",
+      "role": "nurse",
+      "location": {
+        "lat": 20.2534,
+        "lng": 85.8411
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.5,
+      "experience": 5,
+      "specialization": "Critical Care",
+      "phone": "8600169014"
+    },
+    {
+      "id": "NURSE-017",
+      "name": "Nurse Komal Singh",
+      "role": "nurse",
+      "location": {
+        "lat": 20.2417,
+        "lng": 85.7761
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.3,
+      "experience": 3,
+      "specialization": "Critical Care",
+      "phone": "8160953780"
+    },
+    {
+      "id": "NURSE-018",
+      "name": "Nurse Abhishek Iyer",
+      "role": "nurse",
+      "location": {
+        "lat": 20.2752,
+        "lng": 85.826
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.3,
+      "experience": 12,
+      "specialization": "Critical Care",
+      "phone": "8982550996"
+    },
+    {
+      "id": "NURSE-019",
+      "name": "Nurse Ishani Patra",
+      "role": "nurse",
+      "location": {
+        "lat": 20.2395,
+        "lng": 85.872
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.6,
+      "experience": 8,
+      "specialization": "Wound Care",
+      "phone": "8641011636"
+    },
+    {
+      "id": "NURSE-020",
+      "name": "Nurse Arjun Mohanty",
+      "role": "nurse",
+      "location": {
+        "lat": 20.3694,
+        "lng": 85.7942
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.7,
+      "experience": 8,
+      "specialization": "Wound Care",
+      "phone": "8198532445"
+    },
+    {
+      "id": "NURSE-021",
+      "name": "Nurse Sunita Jena",
+      "role": "nurse",
+      "location": {
+        "lat": 20.234,
+        "lng": 85.7797
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.3,
+      "experience": 14,
+      "specialization": "Geriatric Care",
+      "phone": "8808638742"
+    },
+    {
+      "id": "NURSE-022",
+      "name": "Nurse Vikram Sharma",
+      "role": "nurse",
+      "location": {
+        "lat": 20.2655,
+        "lng": 85.7965
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.6,
+      "experience": 14,
+      "specialization": "Home Injection Specialist",
+      "phone": "8136169151"
+    },
+    {
+      "id": "NURSE-023",
+      "name": "Nurse Ananya Gupta",
+      "role": "nurse",
+      "location": {
+        "lat": 20.2463,
+        "lng": 85.8412
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.8,
+      "experience": 14,
+      "specialization": "Geriatric Care",
+      "phone": "8398476205"
+    },
+    {
+      "id": "NURSE-024",
+      "name": "Nurse Rajesh Sethi",
+      "role": "nurse",
+      "location": {
+        "lat": 20.3335,
+        "lng": 85.8098
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.6,
+      "experience": 5,
+      "specialization": "Geriatric Care",
+      "phone": "8757396422"
+    },
+    {
+      "id": "NURSE-025",
+      "name": "Nurse Meena Nayak",
+      "role": "nurse",
+      "location": {
+        "lat": 20.3253,
+        "lng": 85.7579
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.5,
+      "experience": 11,
+      "specialization": "Critical Care",
+      "phone": "8307398718"
+    },
+    {
+      "id": "NURSE-026",
+      "name": "Nurse Santosh Patel",
+      "role": "nurse",
+      "location": {
+        "lat": 20.2396,
+        "lng": 85.7714
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.4,
+      "experience": 4,
+      "specialization": "Home Injection Specialist",
+      "phone": "8679279907"
+    },
+    {
+      "id": "NURSE-027",
+      "name": "Nurse Priya Verma",
+      "role": "nurse",
+      "location": {
+        "lat": 20.3161,
+        "lng": 85.9018
+      },
+      "status": "offline",
+      "available": true,
+      "rating": 4.3,
+      "experience": 10,
+      "specialization": "Home Injection Specialist",
+      "phone": "8569724140"
+    },
+    {
+      "id": "NURSE-028",
+      "name": "Nurse Amit Mishra",
+      "role": "nurse",
+      "location": {
+        "lat": 20.3741,
+        "lng": 85.7846
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.5,
+      "experience": 6,
+      "specialization": "Post-Op Recovery",
+      "phone": "8645924710"
+    },
+    {
+      "id": "NURSE-029",
+      "name": "Nurse Divya Reddy",
+      "role": "nurse",
+      "location": {
+        "lat": 20.286,
+        "lng": 85.7638
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.8,
+      "experience": 11,
+      "specialization": "Home Injection Specialist",
+      "phone": "8643417646"
+    },
+    {
+      "id": "NURSE-030",
+      "name": "Nurse Rahul Kapoor",
+      "role": "nurse",
+      "location": {
+        "lat": 20.344,
+        "lng": 85.8824
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.6,
+      "experience": 9,
+      "specialization": "Post-Op Recovery",
+      "phone": "8324691323"
+    },
+    {
+      "id": "LAB-001",
+      "name": "Lab Tech Ritu Pillai",
+      "role": "lab",
+      "location": {
+        "lat": 20.2421,
+        "lng": 85.7911
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.7,
+      "experience": 11,
+      "specialization": "Biochemistry Expert",
+      "phone": "7180288219"
+    },
+    {
+      "id": "LAB-002",
+      "name": "Lab Tech Manish Menon",
+      "role": "lab",
+      "location": {
+        "lat": 20.284,
+        "lng": 85.8939
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.4,
+      "experience": 10,
+      "specialization": "COVID-19 Swab",
+      "phone": "7246524065"
+    },
+    {
+      "id": "LAB-003",
+      "name": "Lab Tech Shalini Bose",
+      "role": "lab",
+      "location": {
+        "lat": 20.257,
+        "lng": 85.8228
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.1,
+      "experience": 11,
+      "specialization": "Blood Collection",
+      "phone": "7881712490"
+    },
+    {
+      "id": "LAB-004",
+      "name": "Lab Tech Gaurav Ray",
+      "role": "lab",
+      "location": {
+        "lat": 20.25,
+        "lng": 85.8867
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.6,
+      "experience": 14,
+      "specialization": "ECG Technician",
+      "phone": "7157118647"
+    },
+    {
+      "id": "LAB-005",
+      "name": "Lab Tech Aditi Desai",
+      "role": "lab",
+      "location": {
+        "lat": 20.3205,
+        "lng": 85.9014
+      },
+      "status": "offline",
+      "available": true,
+      "rating": 4.8,
+      "experience": 8,
+      "specialization": "COVID-19 Swab",
+      "phone": "7726791967"
+    },
+    {
+      "id": "LAB-006",
+      "name": "Lab Tech Prateek Rao",
+      "role": "lab",
+      "location": {
+        "lat": 20.246,
+        "lng": 85.7611
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.6,
+      "experience": 4,
+      "specialization": "ECG Technician",
+      "phone": "7596701148"
+    },
+    {
+      "id": "LAB-007",
+      "name": "Lab Tech Komal Singh",
+      "role": "lab",
+      "location": {
+        "lat": 20.2683,
+        "lng": 85.8867
+      },
+      "status": "offline",
+      "available": true,
+      "rating": 4.8,
+      "experience": 8,
+      "specialization": "Blood Collection",
+      "phone": "7068335330"
+    },
+    {
+      "id": "LAB-008",
+      "name": "Lab Tech Abhishek Iyer",
+      "role": "lab",
+      "location": {
+        "lat": 20.2839,
+        "lng": 85.8848
+      },
+      "status": "offline",
+      "available": true,
+      "rating": 4.8,
+      "experience": 4,
+      "specialization": "Blood Collection",
+      "phone": "7721952763"
+    },
+    {
+      "id": "LAB-009",
+      "name": "Lab Tech Ishani Patra",
+      "role": "lab",
+      "location": {
+        "lat": 20.3028,
+        "lng": 85.8684
+      },
+      "status": "offline",
+      "available": true,
+      "rating": 4.7,
+      "experience": 8,
+      "specialization": "Biochemistry Expert",
+      "phone": "7669008426"
+    },
+    {
+      "id": "LAB-010",
+      "name": "Lab Tech Arjun Mohanty",
+      "role": "lab",
+      "location": {
+        "lat": 20.3426,
+        "lng": 85.901
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.6,
+      "experience": 14,
+      "specialization": "Biochemistry Expert",
+      "phone": "7202062545"
+    },
+    {
+      "id": "LAB-011",
+      "name": "Lab Tech Sunita Jena",
+      "role": "lab",
+      "location": {
+        "lat": 20.3231,
+        "lng": 85.8311
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.9,
+      "experience": 3,
+      "specialization": "COVID-19 Swab",
+      "phone": "7815294501"
+    },
+    {
+      "id": "LAB-012",
+      "name": "Lab Tech Vikram Sharma",
+      "role": "lab",
+      "location": {
+        "lat": 20.2532,
+        "lng": 85.7799
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.7,
+      "experience": 8,
+      "specialization": "ECG Technician",
+      "phone": "7212960868"
+    },
+    {
+      "id": "LAB-013",
+      "name": "Lab Tech Ananya Gupta",
+      "role": "lab",
+      "location": {
+        "lat": 20.3459,
+        "lng": 85.8844
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.4,
+      "experience": 3,
+      "specialization": "COVID-19 Swab",
+      "phone": "7372298604"
+    },
+    {
+      "id": "LAB-014",
+      "name": "Lab Tech Rajesh Sethi",
+      "role": "lab",
+      "location": {
+        "lat": 20.3058,
+        "lng": 85.8725
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.3,
+      "experience": 3,
+      "specialization": "Blood Collection",
+      "phone": "7026291981"
+    },
+    {
+      "id": "LAB-015",
+      "name": "Lab Tech Meena Nayak",
+      "role": "lab",
+      "location": {
+        "lat": 20.3055,
+        "lng": 85.8723
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.7,
+      "experience": 14,
+      "specialization": "Pathology Assistant",
+      "phone": "7623662413"
+    },
+    {
+      "id": "LAB-016",
+      "name": "Lab Tech Santosh Patel",
+      "role": "lab",
+      "location": {
+        "lat": 20.2856,
+        "lng": 85.7916
+      },
+      "status": "offline",
+      "available": true,
+      "rating": 4.7,
+      "experience": 9,
+      "specialization": "COVID-19 Swab",
+      "phone": "7362258860"
+    },
+    {
+      "id": "LAB-017",
+      "name": "Lab Tech Priya Verma",
+      "role": "lab",
+      "location": {
+        "lat": 20.2597,
+        "lng": 85.8052
+      },
+      "status": "offline",
+      "available": true,
+      "rating": 4.3,
+      "experience": 6,
+      "specialization": "Blood Collection",
+      "phone": "7138662992"
+    },
+    {
+      "id": "LAB-018",
+      "name": "Lab Tech Amit Mishra",
+      "role": "lab",
+      "location": {
+        "lat": 20.3543,
+        "lng": 85.7804
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.5,
+      "experience": 14,
+      "specialization": "COVID-19 Swab",
+      "phone": "7879316595"
+    },
+    {
+      "id": "LAB-019",
+      "name": "Lab Tech Divya Reddy",
+      "role": "lab",
+      "location": {
+        "lat": 20.3359,
+        "lng": 85.8991
+      },
+      "status": "online",
+      "available": true,
+      "rating": 4.5,
+      "experience": 9,
+      "specialization": "Blood Collection",
+      "phone": "7844353487"
+    },
+    {
+      "id": "LAB-020",
+      "name": "Lab Tech Rahul Kapoor",
+      "role": "lab",
+      "location": {
+        "lat": 20.2938,
+        "lng": 85.8314
+      },
+      "status": "offline",
+      "available": true,
+      "rating": 4.5,
+      "experience": 11,
+      "specialization": "Blood Collection",
+      "phone": "7557348150"
+    }
+  ],
+  "users": [
+    {
+      "uid": "USER-001",
+      "name": "Rajesh Gupta",
+      "email": "rajesh.gupta@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6282067402",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-002",
+      "name": "Meena Sethi",
+      "email": "meena.sethi@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6041127851",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-003",
+      "name": "Santosh Nayak",
+      "email": "santosh.nayak@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6585519861",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-004",
+      "name": "Priya Patel",
+      "email": "priya.patel@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6391583314",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-005",
+      "name": "Amit Verma",
+      "email": "amit.verma@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6981205805",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-006",
+      "name": "Divya Mishra",
+      "email": "divya.mishra@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6806226377",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-007",
+      "name": "Rahul Reddy",
+      "email": "rahul.reddy@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6357123214",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-008",
+      "name": "Sneha Kapoor",
+      "email": "sneha.kapoor@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6953963544",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-009",
+      "name": "Deepak Malhotra",
+      "email": "deepak.malhotra@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6143104710",
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-010",
+      "name": "Kavita Sinha",
+      "email": "kavita.sinha@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6652752094",
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-011",
+      "name": "Sanjay Choudhury",
+      "email": "sanjay.choudhury@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6826109391",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-012",
+      "name": "Pooja Das",
+      "email": "pooja.das@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6754729285",
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-013",
+      "name": "Rohan Dutta",
+      "email": "rohan.dutta@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6917105749",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-014",
+      "name": "Swati Banerjee",
+      "email": "swati.banerjee@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6544234046",
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-015",
+      "name": "Vijay Patil",
+      "email": "vijay.patil@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6168904472",
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-016",
+      "name": "Neha Kulkarni",
+      "email": "neha.kulkarni@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6099267336",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-017",
+      "name": "Alok Naidu",
+      "email": "alok.naidu@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6435707792",
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-018",
+      "name": "Ritu Shetty",
+      "email": "ritu.shetty@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6760200536",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-019",
+      "name": "Manish Pillai",
+      "email": "manish.pillai@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6311435691",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-020",
+      "name": "Shalini Menon",
+      "email": "shalini.menon@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6125991980",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-021",
+      "name": "Gaurav Bose",
+      "email": "gaurav.bose@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6080131492",
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-022",
+      "name": "Aditi Ray",
+      "email": "aditi.ray@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6706701671",
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-023",
+      "name": "Prateek Desai",
+      "email": "prateek.desai@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6714200107",
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-024",
+      "name": "Komal Rao",
+      "email": "komal.rao@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6524495674",
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-025",
+      "name": "Abhishek Singh",
+      "email": "abhishek.singh@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6902548147",
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-026",
+      "name": "Ishani Iyer",
+      "email": "ishani.iyer@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6051634575",
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-027",
+      "name": "Arjun Patra",
+      "email": "arjun.patra@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6698905513",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-028",
+      "name": "Sunita Mohanty",
+      "email": "sunita.mohanty@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6187622264",
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-029",
+      "name": "Vikram Jena",
+      "email": "vikram.jena@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6242417681",
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-030",
+      "name": "Ananya Sharma",
+      "email": "ananya.sharma@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6099950855",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-031",
+      "name": "Rajesh Gupta",
+      "email": "rajesh.gupta@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6453382964",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-032",
+      "name": "Meena Sethi",
+      "email": "meena.sethi@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6868041262",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-033",
+      "name": "Santosh Nayak",
+      "email": "santosh.nayak@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6742904583",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-034",
+      "name": "Priya Patel",
+      "email": "priya.patel@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6832353700",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-035",
+      "name": "Amit Verma",
+      "email": "amit.verma@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6374159564",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-036",
+      "name": "Divya Mishra",
+      "email": "divya.mishra@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6650656873",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-037",
+      "name": "Rahul Reddy",
+      "email": "rahul.reddy@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6580402560",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-038",
+      "name": "Sneha Kapoor",
+      "email": "sneha.kapoor@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6553062207",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-039",
+      "name": "Deepak Malhotra",
+      "email": "deepak.malhotra@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6302270683",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-040",
+      "name": "Kavita Sinha",
+      "email": "kavita.sinha@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6278611835",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-041",
+      "name": "Sanjay Choudhury",
+      "email": "sanjay.choudhury@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6405653636",
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-042",
+      "name": "Pooja Das",
+      "email": "pooja.das@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6488802785",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-043",
+      "name": "Rohan Dutta",
+      "email": "rohan.dutta@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6531315272",
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-044",
+      "name": "Swati Banerjee",
+      "email": "swati.banerjee@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6414734638",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-045",
+      "name": "Vijay Patil",
+      "email": "vijay.patil@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6781141357",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-046",
+      "name": "Neha Kulkarni",
+      "email": "neha.kulkarni@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6790479134",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-047",
+      "name": "Alok Naidu",
+      "email": "alok.naidu@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6406422728",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-048",
+      "name": "Ritu Shetty",
+      "email": "ritu.shetty@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6719631035",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-049",
+      "name": "Manish Pillai",
+      "email": "manish.pillai@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6571273690",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-050",
+      "name": "Shalini Menon",
+      "email": "shalini.menon@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6384897045",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-051",
+      "name": "Gaurav Bose",
+      "email": "gaurav.bose@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6926675422",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-052",
+      "name": "Aditi Ray",
+      "email": "aditi.ray@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6221903410",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-053",
+      "name": "Prateek Desai",
+      "email": "prateek.desai@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6656651685",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-054",
+      "name": "Komal Rao",
+      "email": "komal.rao@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6099272939",
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-055",
+      "name": "Abhishek Singh",
+      "email": "abhishek.singh@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6315483922",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-056",
+      "name": "Ishani Iyer",
+      "email": "ishani.iyer@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6008993681",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-057",
+      "name": "Arjun Patra",
+      "email": "arjun.patra@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6757887555",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-058",
+      "name": "Sunita Mohanty",
+      "email": "sunita.mohanty@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6142027488",
+      "subscription": {
+        "plan": "Standard",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-059",
+      "name": "Vikram Jena",
+      "email": "vikram.jena@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6553515455",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    },
+    {
+      "uid": "USER-060",
+      "name": "Ananya Sharma",
+      "email": "ananya.sharma@example.com",
+      "password": "hashed_password_placeholder",
+      "role": "patient",
+      "phone": "6793478757",
+      "subscription": {
+        "plan": "Basic",
+        "expiry": "2026-12-31",
+        "status": "active"
+      },
+      "blocked": false
+    }
+  ],
+  "bookings": [
+    {
+      "id": "HIST-0001",
+      "userId": "USER-027",
+      "userName": "Arjun Patra",
+      "providerId": "NURSE-019",
+      "providerName": "Nurse Ishani Patra",
+      "serviceType": "nurse",
+      "date": "2026-02-20",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4.9,
+      "review": "Service was exceptionally fast. Highly recommended!",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0002",
+      "userId": "USER-049",
+      "userName": "Manish Pillai",
+      "providerId": "LAB-005",
+      "providerName": "Lab Tech Aditi Desai",
+      "serviceType": "lab",
+      "date": "2026-03-05",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.7,
+      "review": "Lab results were delivered on time. Seamless experience.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0003",
+      "userId": "USER-002",
+      "userName": "Meena Sethi",
+      "providerId": "DOC-027",
+      "providerName": "Dr. Komal Singh",
+      "serviceType": "doctor",
+      "date": "2026-02-19",
+      "status": "Cancelled",
+      "fee": 500,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0004",
+      "userId": "USER-038",
+      "userName": "Sneha Kapoor",
+      "providerId": "NURSE-026",
+      "providerName": "Nurse Santosh Patel",
+      "serviceType": "nurse",
+      "date": "2026-04-08",
+      "status": "Cancelled",
+      "fee": 300,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0005",
+      "userId": "USER-046",
+      "userName": "Neha Kulkarni",
+      "providerId": "NURSE-027",
+      "providerName": "Nurse Priya Verma",
+      "serviceType": "nurse",
+      "date": "2026-02-18",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4.2,
+      "review": "Professional behavior and very careful handling.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0006",
+      "userId": "USER-007",
+      "userName": "Rahul Reddy",
+      "providerId": "LAB-019",
+      "providerName": "Lab Tech Divya Reddy",
+      "serviceType": "lab",
+      "date": "2026-02-17",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 5,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0007",
+      "userId": "USER-036",
+      "userName": "Divya Mishra",
+      "providerId": "DOC-004",
+      "providerName": "Dr. Rajesh Sethi",
+      "serviceType": "doctor",
+      "date": "2026-04-04",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0008",
+      "userId": "USER-044",
+      "userName": "Swati Banerjee",
+      "providerId": "LAB-015",
+      "providerName": "Lab Tech Meena Nayak",
+      "serviceType": "lab",
+      "date": "2026-04-04",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.7,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0009",
+      "userId": "USER-052",
+      "userName": "Aditi Ray",
+      "providerId": "DOC-018",
+      "providerName": "Dr. Vijay Kulkarni",
+      "serviceType": "doctor",
+      "date": "2026-03-28",
+      "status": "Cancelled",
+      "fee": 500,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0010",
+      "userId": "USER-054",
+      "userName": "Komal Rao",
+      "providerId": "DOC-011",
+      "providerName": "Dr. Sneha Malhotra",
+      "serviceType": "doctor",
+      "date": "2026-03-19",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.1,
+      "review": "Booking was easy, and the doctor was very knowledgeable.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0011",
+      "userId": "USER-038",
+      "userName": "Sneha Kapoor",
+      "providerId": "NURSE-023",
+      "providerName": "Nurse Ananya Gupta",
+      "serviceType": "nurse",
+      "date": "2026-02-27",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4.9,
+      "review": "Very convenient for elderly patients. Great service.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0012",
+      "userId": "USER-030",
+      "userName": "Ananya Sharma",
+      "providerId": "DOC-005",
+      "providerName": "Dr. Meena Nayak",
+      "serviceType": "doctor",
+      "date": "2026-03-17",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.3,
+      "review": "Professional behavior and very careful handling.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0013",
+      "userId": "USER-058",
+      "userName": "Sunita Mohanty",
+      "providerId": "DOC-029",
+      "providerName": "Dr. Ishani Patra",
+      "serviceType": "doctor",
+      "date": "2026-02-27",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.6,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0014",
+      "userId": "USER-046",
+      "userName": "Neha Kulkarni",
+      "providerId": "LAB-012",
+      "providerName": "Lab Tech Vikram Sharma",
+      "serviceType": "lab",
+      "date": "2026-03-24",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 5,
+      "review": "Service was exceptionally fast. Highly recommended!",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0015",
+      "userId": "USER-002",
+      "userName": "Meena Sethi",
+      "providerId": "LAB-018",
+      "providerName": "Lab Tech Amit Mishra",
+      "serviceType": "lab",
+      "date": "2026-02-24",
+      "status": "Cancelled",
+      "fee": 450,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0016",
+      "userId": "USER-044",
+      "userName": "Swati Banerjee",
+      "providerId": "DOC-029",
+      "providerName": "Dr. Ishani Patra",
+      "serviceType": "doctor",
+      "date": "2026-02-27",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.6,
+      "review": "Booking was easy, and the doctor was very knowledgeable.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0017",
+      "userId": "USER-056",
+      "userName": "Ishani Iyer",
+      "providerId": "DOC-027",
+      "providerName": "Dr. Komal Singh",
+      "serviceType": "doctor",
+      "date": "2026-03-15",
+      "status": "Cancelled",
+      "fee": 500,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0018",
+      "userId": "USER-038",
+      "userName": "Sneha Kapoor",
+      "providerId": "NURSE-026",
+      "providerName": "Nurse Santosh Patel",
+      "serviceType": "nurse",
+      "date": "2026-02-24",
+      "status": "Cancelled",
+      "fee": 300,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0019",
+      "userId": "USER-056",
+      "userName": "Ishani Iyer",
+      "providerId": "DOC-006",
+      "providerName": "Dr. Santosh Patel",
+      "serviceType": "doctor",
+      "date": "2026-04-07",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.8,
+      "review": "Highly satisfied with the doorstep service model.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0020",
+      "userId": "USER-038",
+      "userName": "Sneha Kapoor",
+      "providerId": "NURSE-025",
+      "providerName": "Nurse Meena Nayak",
+      "serviceType": "nurse",
+      "date": "2026-03-26",
+      "status": "Cancelled",
+      "fee": 300,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0021",
+      "userId": "USER-007",
+      "userName": "Rahul Reddy",
+      "providerId": "NURSE-012",
+      "providerName": "Nurse Manish Menon",
+      "serviceType": "nurse",
+      "date": "2026-02-23",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4.3,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0022",
+      "userId": "USER-040",
+      "userName": "Kavita Sinha",
+      "providerId": "DOC-003",
+      "providerName": "Dr. Ananya Gupta",
+      "serviceType": "doctor",
+      "date": "2026-02-26",
+      "status": "Cancelled",
+      "fee": 500,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0023",
+      "userId": "USER-060",
+      "userName": "Ananya Sharma",
+      "providerId": "NURSE-017",
+      "providerName": "Nurse Komal Singh",
+      "serviceType": "nurse",
+      "date": "2026-03-13",
+      "status": "Cancelled",
+      "fee": 300,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0024",
+      "userId": "USER-051",
+      "userName": "Gaurav Bose",
+      "providerId": "NURSE-028",
+      "providerName": "Nurse Amit Mishra",
+      "serviceType": "nurse",
+      "date": "2026-04-04",
+      "status": "Cancelled",
+      "fee": 300,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0025",
+      "userId": "USER-001",
+      "userName": "Rajesh Gupta",
+      "providerId": "DOC-002",
+      "providerName": "Dr. Vikram Sharma",
+      "serviceType": "doctor",
+      "date": "2026-02-28",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.5,
+      "review": "Highly satisfied with the doorstep service model.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0026",
+      "userId": "USER-047",
+      "userName": "Alok Naidu",
+      "providerId": "LAB-007",
+      "providerName": "Lab Tech Komal Singh",
+      "serviceType": "lab",
+      "date": "2026-02-16",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.8,
+      "review": "Highly satisfied with the doorstep service model.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0027",
+      "userId": "USER-055",
+      "userName": "Abhishek Singh",
+      "providerId": "DOC-015",
+      "providerName": "Dr. Pooja Dutta",
+      "serviceType": "doctor",
+      "date": "2026-03-25",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.8,
+      "review": "The technician was professional and hygienic.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0028",
+      "userId": "USER-021",
+      "userName": "Gaurav Bose",
+      "providerId": "DOC-022",
+      "providerName": "Dr. Manish Menon",
+      "serviceType": "doctor",
+      "date": "2026-03-19",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.4,
+      "review": "Very convenient for elderly patients. Great service.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0029",
+      "userId": "USER-048",
+      "userName": "Ritu Shetty",
+      "providerId": "LAB-002",
+      "providerName": "Lab Tech Manish Menon",
+      "serviceType": "lab",
+      "date": "2026-03-27",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.6,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0030",
+      "userId": "USER-008",
+      "userName": "Sneha Kapoor",
+      "providerId": "NURSE-001",
+      "providerName": "Nurse Sneha Malhotra",
+      "serviceType": "nurse",
+      "date": "2026-03-09",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4.6,
+      "review": "Service was exceptionally fast. Highly recommended!",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0031",
+      "userId": "USER-002",
+      "userName": "Meena Sethi",
+      "providerId": "LAB-005",
+      "providerName": "Lab Tech Aditi Desai",
+      "serviceType": "lab",
+      "date": "2026-03-30",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.9,
+      "review": "Highly satisfied with the doorstep service model.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0032",
+      "userId": "USER-043",
+      "userName": "Rohan Dutta",
+      "providerId": "NURSE-001",
+      "providerName": "Nurse Sneha Malhotra",
+      "serviceType": "nurse",
+      "date": "2026-04-12",
+      "status": "Cancelled",
+      "fee": 300,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0033",
+      "userId": "USER-023",
+      "userName": "Prateek Desai",
+      "providerId": "LAB-010",
+      "providerName": "Lab Tech Arjun Mohanty",
+      "serviceType": "lab",
+      "date": "2026-03-13",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0034",
+      "userId": "USER-060",
+      "userName": "Ananya Sharma",
+      "providerId": "DOC-003",
+      "providerName": "Dr. Ananya Gupta",
+      "serviceType": "doctor",
+      "date": "2026-03-13",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.2,
+      "review": "Service was exceptionally fast. Highly recommended!",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0035",
+      "userId": "USER-015",
+      "userName": "Vijay Patil",
+      "providerId": "NURSE-018",
+      "providerName": "Nurse Abhishek Iyer",
+      "serviceType": "nurse",
+      "date": "2026-02-14",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4.9,
+      "review": "The nurse was polite and handled everything with care.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0036",
+      "userId": "USER-018",
+      "userName": "Ritu Shetty",
+      "providerId": "LAB-008",
+      "providerName": "Lab Tech Abhishek Iyer",
+      "serviceType": "lab",
+      "date": "2026-04-03",
+      "status": "Cancelled",
+      "fee": 450,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0037",
+      "userId": "USER-017",
+      "userName": "Alok Naidu",
+      "providerId": "DOC-005",
+      "providerName": "Dr. Meena Nayak",
+      "serviceType": "doctor",
+      "date": "2026-03-25",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.1,
+      "review": "Professional behavior and very careful handling.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0038",
+      "userId": "USER-034",
+      "userName": "Priya Patel",
+      "providerId": "DOC-021",
+      "providerName": "Dr. Ritu Pillai",
+      "serviceType": "doctor",
+      "date": "2026-04-05",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.8,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0039",
+      "userId": "USER-049",
+      "userName": "Manish Pillai",
+      "providerId": "DOC-023",
+      "providerName": "Dr. Shalini Bose",
+      "serviceType": "doctor",
+      "date": "2026-02-23",
+      "status": "Cancelled",
+      "fee": 500,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0040",
+      "userId": "USER-019",
+      "userName": "Manish Pillai",
+      "providerId": "DOC-018",
+      "providerName": "Dr. Vijay Kulkarni",
+      "serviceType": "doctor",
+      "date": "2026-04-10",
+      "status": "Cancelled",
+      "fee": 500,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0041",
+      "userId": "USER-019",
+      "userName": "Manish Pillai",
+      "providerId": "NURSE-002",
+      "providerName": "Nurse Deepak Sinha",
+      "serviceType": "nurse",
+      "date": "2026-02-27",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4.2,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0042",
+      "userId": "USER-018",
+      "userName": "Ritu Shetty",
+      "providerId": "LAB-005",
+      "providerName": "Lab Tech Aditi Desai",
+      "serviceType": "lab",
+      "date": "2026-03-06",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.3,
+      "review": "The nurse was polite and handled everything with care.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0043",
+      "userId": "USER-028",
+      "userName": "Sunita Mohanty",
+      "providerId": "DOC-007",
+      "providerName": "Dr. Priya Verma",
+      "serviceType": "doctor",
+      "date": "2026-03-29",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.7,
+      "review": "Professional behavior and very careful handling.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0044",
+      "userId": "USER-054",
+      "userName": "Komal Rao",
+      "providerId": "DOC-018",
+      "providerName": "Dr. Vijay Kulkarni",
+      "serviceType": "doctor",
+      "date": "2026-02-26",
+      "status": "Cancelled",
+      "fee": 500,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0045",
+      "userId": "USER-030",
+      "userName": "Ananya Sharma",
+      "providerId": "DOC-007",
+      "providerName": "Dr. Priya Verma",
+      "serviceType": "doctor",
+      "date": "2026-03-31",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.9,
+      "review": "Service was exceptionally fast. Highly recommended!",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0046",
+      "userId": "USER-042",
+      "userName": "Pooja Das",
+      "providerId": "LAB-003",
+      "providerName": "Lab Tech Shalini Bose",
+      "serviceType": "lab",
+      "date": "2026-02-19",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.1,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0047",
+      "userId": "USER-044",
+      "userName": "Swati Banerjee",
+      "providerId": "DOC-004",
+      "providerName": "Dr. Rajesh Sethi",
+      "serviceType": "doctor",
+      "date": "2026-03-25",
+      "status": "Cancelled",
+      "fee": 500,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0048",
+      "userId": "USER-025",
+      "userName": "Abhishek Singh",
+      "providerId": "LAB-017",
+      "providerName": "Lab Tech Priya Verma",
+      "serviceType": "lab",
+      "date": "2026-03-28",
+      "status": "Cancelled",
+      "fee": 450,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0049",
+      "userId": "USER-019",
+      "userName": "Manish Pillai",
+      "providerId": "NURSE-001",
+      "providerName": "Nurse Sneha Malhotra",
+      "serviceType": "nurse",
+      "date": "2026-02-24",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4.4,
+      "review": "Very convenient for elderly patients. Great service.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0050",
+      "userId": "USER-009",
+      "userName": "Deepak Malhotra",
+      "providerId": "NURSE-019",
+      "providerName": "Nurse Ishani Patra",
+      "serviceType": "nurse",
+      "date": "2026-02-25",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4.6,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0051",
+      "userId": "USER-001",
+      "userName": "Rajesh Gupta",
+      "providerId": "DOC-010",
+      "providerName": "Dr. Rahul Kapoor",
+      "serviceType": "doctor",
+      "date": "2026-03-02",
+      "status": "Cancelled",
+      "fee": 500,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0052",
+      "userId": "USER-057",
+      "userName": "Arjun Patra",
+      "providerId": "LAB-012",
+      "providerName": "Lab Tech Vikram Sharma",
+      "serviceType": "lab",
+      "date": "2026-03-19",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.8,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0053",
+      "userId": "USER-001",
+      "userName": "Rajesh Gupta",
+      "providerId": "DOC-018",
+      "providerName": "Dr. Vijay Kulkarni",
+      "serviceType": "doctor",
+      "date": "2026-02-23",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.6,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0054",
+      "userId": "USER-031",
+      "userName": "Rajesh Gupta",
+      "providerId": "LAB-012",
+      "providerName": "Lab Tech Vikram Sharma",
+      "serviceType": "lab",
+      "date": "2026-04-03",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.5,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0055",
+      "userId": "USER-042",
+      "userName": "Pooja Das",
+      "providerId": "DOC-009",
+      "providerName": "Dr. Divya Reddy",
+      "serviceType": "doctor",
+      "date": "2026-03-01",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 5,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0056",
+      "userId": "USER-046",
+      "userName": "Neha Kulkarni",
+      "providerId": "NURSE-030",
+      "providerName": "Nurse Rahul Kapoor",
+      "serviceType": "nurse",
+      "date": "2026-03-16",
+      "status": "Cancelled",
+      "fee": 300,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0057",
+      "userId": "USER-057",
+      "userName": "Arjun Patra",
+      "providerId": "DOC-030",
+      "providerName": "Dr. Arjun Mohanty",
+      "serviceType": "doctor",
+      "date": "2026-03-10",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.7,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0058",
+      "userId": "USER-047",
+      "userName": "Alok Naidu",
+      "providerId": "DOC-025",
+      "providerName": "Dr. Aditi Desai",
+      "serviceType": "doctor",
+      "date": "2026-02-14",
+      "status": "Cancelled",
+      "fee": 500,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0059",
+      "userId": "USER-014",
+      "userName": "Swati Banerjee",
+      "providerId": "LAB-019",
+      "providerName": "Lab Tech Divya Reddy",
+      "serviceType": "lab",
+      "date": "2026-03-14",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.2,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0060",
+      "userId": "USER-051",
+      "userName": "Gaurav Bose",
+      "providerId": "DOC-015",
+      "providerName": "Dr. Pooja Dutta",
+      "serviceType": "doctor",
+      "date": "2026-02-25",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.8,
+      "review": "Lab results were delivered on time. Seamless experience.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0061",
+      "userId": "USER-034",
+      "userName": "Priya Patel",
+      "providerId": "NURSE-016",
+      "providerName": "Nurse Prateek Rao",
+      "serviceType": "nurse",
+      "date": "2026-03-12",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4.5,
+      "review": "Highly satisfied with the doorstep service model.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0062",
+      "userId": "USER-016",
+      "userName": "Neha Kulkarni",
+      "providerId": "NURSE-019",
+      "providerName": "Nurse Ishani Patra",
+      "serviceType": "nurse",
+      "date": "2026-03-26",
+      "status": "Cancelled",
+      "fee": 300,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0063",
+      "userId": "USER-033",
+      "userName": "Santosh Nayak",
+      "providerId": "NURSE-006",
+      "providerName": "Nurse Rohan Banerjee",
+      "serviceType": "nurse",
+      "date": "2026-03-22",
+      "status": "Cancelled",
+      "fee": 300,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0064",
+      "userId": "USER-054",
+      "userName": "Komal Rao",
+      "providerId": "LAB-012",
+      "providerName": "Lab Tech Vikram Sharma",
+      "serviceType": "lab",
+      "date": "2026-02-20",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.4,
+      "review": "Highly satisfied with the doorstep service model.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0065",
+      "userId": "USER-039",
+      "userName": "Deepak Malhotra",
+      "providerId": "NURSE-029",
+      "providerName": "Nurse Divya Reddy",
+      "serviceType": "nurse",
+      "date": "2026-04-08",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4.3,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0066",
+      "userId": "USER-034",
+      "userName": "Priya Patel",
+      "providerId": "DOC-009",
+      "providerName": "Dr. Divya Reddy",
+      "serviceType": "doctor",
+      "date": "2026-04-03",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.8,
+      "review": "Lab results were delivered on time. Seamless experience.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0067",
+      "userId": "USER-041",
+      "userName": "Sanjay Choudhury",
+      "providerId": "NURSE-009",
+      "providerName": "Nurse Neha Naidu",
+      "serviceType": "nurse",
+      "date": "2026-04-07",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0068",
+      "userId": "USER-023",
+      "userName": "Prateek Desai",
+      "providerId": "LAB-019",
+      "providerName": "Lab Tech Divya Reddy",
+      "serviceType": "lab",
+      "date": "2026-04-08",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 5,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0069",
+      "userId": "USER-040",
+      "userName": "Kavita Sinha",
+      "providerId": "LAB-010",
+      "providerName": "Lab Tech Arjun Mohanty",
+      "serviceType": "lab",
+      "date": "2026-03-23",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.5,
+      "review": "The nurse was polite and handled everything with care.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0070",
+      "userId": "USER-025",
+      "userName": "Abhishek Singh",
+      "providerId": "NURSE-022",
+      "providerName": "Nurse Vikram Sharma",
+      "serviceType": "nurse",
+      "date": "2026-04-12",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4.9,
+      "review": "The nurse was polite and handled everything with care.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0071",
+      "userId": "USER-059",
+      "userName": "Vikram Jena",
+      "providerId": "DOC-028",
+      "providerName": "Dr. Abhishek Iyer",
+      "serviceType": "doctor",
+      "date": "2026-02-22",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 5,
+      "review": "The technician was professional and hygienic.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0072",
+      "userId": "USER-004",
+      "userName": "Priya Patel",
+      "providerId": "LAB-016",
+      "providerName": "Lab Tech Santosh Patel",
+      "serviceType": "lab",
+      "date": "2026-02-22",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.3,
+      "review": "Lab results were delivered on time. Seamless experience.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0073",
+      "userId": "USER-050",
+      "userName": "Shalini Menon",
+      "providerId": "LAB-020",
+      "providerName": "Lab Tech Rahul Kapoor",
+      "serviceType": "lab",
+      "date": "2026-02-13",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.2,
+      "review": "Highly satisfied with the doorstep service model.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0074",
+      "userId": "USER-046",
+      "userName": "Neha Kulkarni",
+      "providerId": "LAB-001",
+      "providerName": "Lab Tech Ritu Pillai",
+      "serviceType": "lab",
+      "date": "2026-03-17",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.2,
+      "review": "Professional behavior and very careful handling.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0075",
+      "userId": "USER-056",
+      "userName": "Ishani Iyer",
+      "providerId": "LAB-012",
+      "providerName": "Lab Tech Vikram Sharma",
+      "serviceType": "lab",
+      "date": "2026-03-09",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.6,
+      "review": "Lab results were delivered on time. Seamless experience.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0076",
+      "userId": "USER-043",
+      "userName": "Rohan Dutta",
+      "providerId": "LAB-012",
+      "providerName": "Lab Tech Vikram Sharma",
+      "serviceType": "lab",
+      "date": "2026-02-21",
+      "status": "Cancelled",
+      "fee": 450,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0077",
+      "userId": "USER-040",
+      "userName": "Kavita Sinha",
+      "providerId": "DOC-026",
+      "providerName": "Dr. Prateek Rao",
+      "serviceType": "doctor",
+      "date": "2026-04-13",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.6,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0078",
+      "userId": "USER-005",
+      "userName": "Amit Verma",
+      "providerId": "LAB-003",
+      "providerName": "Lab Tech Shalini Bose",
+      "serviceType": "lab",
+      "date": "2026-03-24",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.5,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0079",
+      "userId": "USER-053",
+      "userName": "Prateek Desai",
+      "providerId": "LAB-003",
+      "providerName": "Lab Tech Shalini Bose",
+      "serviceType": "lab",
+      "date": "2026-04-05",
+      "status": "Cancelled",
+      "fee": 450,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0080",
+      "userId": "USER-014",
+      "userName": "Swati Banerjee",
+      "providerId": "DOC-024",
+      "providerName": "Dr. Gaurav Ray",
+      "serviceType": "doctor",
+      "date": "2026-03-22",
+      "status": "Cancelled",
+      "fee": 500,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0081",
+      "userId": "USER-019",
+      "userName": "Manish Pillai",
+      "providerId": "NURSE-007",
+      "providerName": "Nurse Swati Patil",
+      "serviceType": "nurse",
+      "date": "2026-03-18",
+      "status": "Cancelled",
+      "fee": 300,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0082",
+      "userId": "USER-052",
+      "userName": "Aditi Ray",
+      "providerId": "DOC-007",
+      "providerName": "Dr. Priya Verma",
+      "serviceType": "doctor",
+      "date": "2026-03-26",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4,
+      "review": "The nurse was polite and handled everything with care.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0083",
+      "userId": "USER-050",
+      "userName": "Shalini Menon",
+      "providerId": "LAB-011",
+      "providerName": "Lab Tech Sunita Jena",
+      "serviceType": "lab",
+      "date": "2026-03-24",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.3,
+      "review": "Lab results were delivered on time. Seamless experience.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0084",
+      "userId": "USER-021",
+      "userName": "Gaurav Bose",
+      "providerId": "NURSE-004",
+      "providerName": "Nurse Sanjay Das",
+      "serviceType": "nurse",
+      "date": "2026-03-18",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4.8,
+      "review": "Service was exceptionally fast. Highly recommended!",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0085",
+      "userId": "USER-011",
+      "userName": "Sanjay Choudhury",
+      "providerId": "LAB-013",
+      "providerName": "Lab Tech Ananya Gupta",
+      "serviceType": "lab",
+      "date": "2026-03-19",
+      "status": "Cancelled",
+      "fee": 450,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0086",
+      "userId": "USER-020",
+      "userName": "Shalini Menon",
+      "providerId": "LAB-020",
+      "providerName": "Lab Tech Rahul Kapoor",
+      "serviceType": "lab",
+      "date": "2026-03-12",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.8,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0087",
+      "userId": "USER-021",
+      "userName": "Gaurav Bose",
+      "providerId": "LAB-013",
+      "providerName": "Lab Tech Ananya Gupta",
+      "serviceType": "lab",
+      "date": "2026-04-11",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.1,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0088",
+      "userId": "USER-044",
+      "userName": "Swati Banerjee",
+      "providerId": "DOC-009",
+      "providerName": "Dr. Divya Reddy",
+      "serviceType": "doctor",
+      "date": "2026-03-28",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 5,
+      "review": "Lab results were delivered on time. Seamless experience.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0089",
+      "userId": "USER-024",
+      "userName": "Komal Rao",
+      "providerId": "DOC-020",
+      "providerName": "Dr. Alok Shetty",
+      "serviceType": "doctor",
+      "date": "2026-02-22",
+      "status": "Cancelled",
+      "fee": 500,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0090",
+      "userId": "USER-012",
+      "userName": "Pooja Das",
+      "providerId": "NURSE-019",
+      "providerName": "Nurse Ishani Patra",
+      "serviceType": "nurse",
+      "date": "2026-03-13",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4.8,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0091",
+      "userId": "USER-054",
+      "userName": "Komal Rao",
+      "providerId": "LAB-019",
+      "providerName": "Lab Tech Divya Reddy",
+      "serviceType": "lab",
+      "date": "2026-04-13",
+      "status": "Completed",
+      "fee": 450,
+      "rating": 4.9,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0092",
+      "userId": "USER-001",
+      "userName": "Rajesh Gupta",
+      "providerId": "NURSE-012",
+      "providerName": "Nurse Manish Menon",
+      "serviceType": "nurse",
+      "date": "2026-04-05",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4.5,
+      "review": "Highly satisfied with the doorstep service model.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0093",
+      "userId": "USER-024",
+      "userName": "Komal Rao",
+      "providerId": "NURSE-012",
+      "providerName": "Nurse Manish Menon",
+      "serviceType": "nurse",
+      "date": "2026-02-20",
+      "status": "Cancelled",
+      "fee": 300,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0094",
+      "userId": "USER-007",
+      "userName": "Rahul Reddy",
+      "providerId": "NURSE-020",
+      "providerName": "Nurse Arjun Mohanty",
+      "serviceType": "nurse",
+      "date": "2026-04-10",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4.1,
+      "review": "A bit late but the quality of care was good.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0095",
+      "userId": "USER-020",
+      "userName": "Shalini Menon",
+      "providerId": "DOC-002",
+      "providerName": "Dr. Vikram Sharma",
+      "serviceType": "doctor",
+      "date": "2026-03-29",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.2,
+      "review": "Lab results were delivered on time. Seamless experience.",
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0096",
+      "userId": "USER-014",
+      "userName": "Swati Banerjee",
+      "providerId": "NURSE-026",
+      "providerName": "Nurse Santosh Patel",
+      "serviceType": "nurse",
+      "date": "2026-03-05",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 5,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0097",
+      "userId": "USER-060",
+      "userName": "Ananya Sharma",
+      "providerId": "DOC-011",
+      "providerName": "Dr. Sneha Malhotra",
+      "serviceType": "doctor",
+      "date": "2026-03-06",
+      "status": "Cancelled",
+      "fee": 500,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0098",
+      "userId": "USER-003",
+      "userName": "Santosh Nayak",
+      "providerId": "DOC-027",
+      "providerName": "Dr. Komal Singh",
+      "serviceType": "doctor",
+      "date": "2026-03-12",
+      "status": "Completed",
+      "fee": 500,
+      "rating": 4.9,
+      "review": null,
+      "paymentStatus": "Paid"
+    },
+    {
+      "id": "HIST-0099",
+      "userId": "USER-014",
+      "userName": "Swati Banerjee",
+      "providerId": "LAB-015",
+      "providerName": "Lab Tech Meena Nayak",
+      "serviceType": "lab",
+      "date": "2026-03-16",
+      "status": "Cancelled",
+      "fee": 450,
+      "rating": null,
+      "review": null,
+      "paymentStatus": "Refunded"
+    },
+    {
+      "id": "HIST-0100",
+      "userId": "USER-005",
+      "userName": "Amit Verma",
+      "providerId": "NURSE-014",
+      "providerName": "Nurse Gaurav Ray",
+      "serviceType": "nurse",
+      "date": "2026-04-08",
+      "status": "Completed",
+      "fee": 300,
+      "rating": 4.7,
+      "review": "Booking was easy, and the doctor was very knowledgeable.",
+      "paymentStatus": "Paid"
+    }
+  ]
+}

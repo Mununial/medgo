@@ -1,3 +1,0 @@
-# ev
-Project for EV fleet management.
-Includes frontend and backend (api).

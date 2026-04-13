@@ -3,3 +3,7 @@ dist/
 build/
 .DS_Store
 *.log
+.env
+.env.local
+backend/.env
+frontend/.env

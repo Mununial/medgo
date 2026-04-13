@@ -1,0 +1,36 @@
+{
+  "users": [
+    {
+      "uid": "DEMO-USER-001",
+      "name": "Rahul Sharma",
+      "email": "rahul@medigo.com",
+      "password": "$2b$10$ihyqP/XCFnAqEiqmJQ4K4uxccdnnK1d9gOv9.cE0ZOSDjdztcVI7u",
+      "role": "patient",
+      "phone": "9999999999",
+      "blocked": false,
+      "subscription": {
+        "plan": "Premium",
+        "expiry": "2026-12-31"
+      }
+    },
+    {
+      "uid": "DEMO-STAFF-001",
+      "name": "Dr. Rahul Mohanty",
+      "email": "drjaga@medigo.com",
+      "password": "$2b$10$kgzGGOPyNy/QRulrn/YUqOetAFrJM8gfKpuvOC7M1T0v781xFH/Ea",
+      "role": "doctor",
+      "specialty": "General Physician",
+      "licenseNumber": "MED-DEMO-123",
+      "phone": "9876543211",
+      "blocked": false
+    },
+    {
+      "uid": "DEMO-ADMIN-001",
+      "name": "MediGo Admin",
+      "email": "admin@medigo.com",
+      "password": "$2b$10$Fd0C8kWYk3mce4nNNbKQrOwTgJ7BSA3YXKbP4Jlw7W/X7aLhvnswW",
+      "role": "admin",
+      "blocked": false
+    }
+  ]
+}

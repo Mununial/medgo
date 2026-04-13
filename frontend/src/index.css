@@ -11,52 +11,44 @@
     @apply bg-slate-50 text-slate-900 font-sans;
   }
   :root {
-    --ev-blue: #3b82f6;
-    --ev-green: #22c55e;
-    --ev-purple: #8b5cf6;
-    --ev-gold: #f59e0b;
+    --medigo-primary: #7c3aed;
+    --medigo-secondary: #06b6d4;
+    --medigo-accent: #f43f5e;
+    --ev-blue: #7c3aed;
+    --ev-green: #06b6d4;
+    --ev-purple: #a78bfa;
+    --ev-gold: #fb7185;
   }
 }
 
-@keyframes dash {
-  to {
-    stroke-dashoffset: 0;
-  }
+@keyframes pulse-medical {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
-.animated-polyline {
-  animation: dash 20s linear infinite;
+.animate-medical-pulse {
+  animation: pulse-medical 2s infinite ease-in-out;
 }
 
-.glass {
-  @apply backdrop-blur-md bg-slate-200 border border-white/20 rounded-2xl;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-.glass-card {
-  @apply backdrop-blur-lg bg-white/40 border border-slate-700/50 rounded-3xl shadow-2xl;
+.medical-card {
+  @apply bg-white border border-slate-200 rounded-3xl shadow-sm transition-all duration-300;
 }
 
-.btn-primary {
-  @apply px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-700 hover:from-primary-600 hover:to-primary-800 text-slate-900 font-bold rounded-xl transition-all shadow-lg shadow-primary-500/20 active:scale-95;
+.medical-card:hover {
+  @apply -translate-y-1 shadow-xl border-violet-100;
 }
 
-.btn-secondary {
-  @apply px-6 py-3 bg-slate-800 hover:bg-slate-700 text-slate-900 font-bold rounded-xl transition-all border border-slate-700;
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+.btn-medigo {
+  @apply px-8 py-4 bg-violet-600 text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl shadow-lg shadow-violet-500/30 hover:bg-violet-700 active:scale-95 transition-all;
 }
 
 .leaflet-container {
@@ -64,5 +56,6 @@
   height: 100vh;
   border-radius: 2rem;
   overflow: hidden;
-  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+  /* Clean light theme for healthcare portal */
+  filter: none; 
 }
