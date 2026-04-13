@@ -17,6 +17,7 @@ import { KIIT_LOCATIONS, CAMPUS_CENTER } from '../data/kiitData';
 import { useAuth } from '../context/AuthContext';
 import ServiceDetails from '../components/ServiceDetails';
 import { useGeolocation } from '../hooks/useGeolocation';
+import { API_BASE_URL } from '../config';
 
 
 function MenuLink({ icon, label, onClick }: any) {
@@ -140,7 +141,7 @@ export default function UserDashboard() {
         
         // Fetch extended history from backend
         if (user?.uid) {
-            fetch(`http://localhost:5000/api/history/${user.uid}`)
+            fetch(`${API_BASE_URL}/api/history/${user.uid}`)
                 .then(res => res.json())
                 .then(data => {
                     const local = JSON.parse(localStorage.getItem('med_history') || '[]');
@@ -151,7 +152,7 @@ export default function UserDashboard() {
                 })
                 .catch(() => {});
                 
-            fetch(`http://localhost:5000/api/notifications/${user.uid}`)
+            fetch(`${API_BASE_URL}/api/notifications/${user.uid}`)
                 .then(res => res.json())
                 .then(data => setNotifications(data))
                 .catch(() => {});

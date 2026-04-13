@@ -8,13 +8,14 @@ import {
 } from 'lucide-react';
 
 import { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../config';
 
 export default function LandingPage() {
     const navigate = useNavigate();
     const [stats, setStats] = useState({ totalUsers: '10,000+', activeBookings: '120+', availableSpecialists: '45+', successRate: '99.9%' });
 
     useEffect(() => {
-        fetch('http://localhost:5000/api/stats')
+        fetch(`${API_BASE_URL}/api/stats`)
             .then(res => res.json())
             .then(data => {
                 setStats({

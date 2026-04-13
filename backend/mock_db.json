@@ -4,7 +4,7 @@
       "uid": "DEMO-USER-001",
       "name": "Rahul Sharma",
       "email": "rahul@medigo.com",
-      "password": "$2b$10$ihyqP/XCFnAqEiqmJQ4K4uxccdnnK1d9gOv9.cE0ZOSDjdztcVI7u",
+      "password": "$2b$10$/JEEqK4UAD.18Ty5EKXwx.OYwF0isn1cI3cI9deDBpU1CApMF61vO",
       "role": "patient",
       "phone": "9999999999",
       "blocked": false,
@@ -17,7 +17,7 @@
       "uid": "DEMO-STAFF-001",
       "name": "Dr. Rahul Mohanty",
       "email": "drjaga@medigo.com",
-      "password": "$2b$10$kgzGGOPyNy/QRulrn/YUqOetAFrJM8gfKpuvOC7M1T0v781xFH/Ea",
+      "password": "$2b$10$JbxzVcvRIjPlsQwsjMqJ3.1TkwYAdrSqAYsC7g4/4GuC6PqU52w1q",
       "role": "doctor",
       "specialty": "General Physician",
       "licenseNumber": "MED-DEMO-123",
@@ -28,7 +28,7 @@
       "uid": "DEMO-ADMIN-001",
       "name": "MediGo Admin",
       "email": "admin@medigo.com",
-      "password": "$2b$10$Fd0C8kWYk3mce4nNNbKQrOwTgJ7BSA3YXKbP4Jlw7W/X7aLhvnswW",
+      "password": "$2b$10$AjbPLl59HI4xtyIboe1TPOdNM2DXOfsHZ3K3irY5M2UFJcoYbEsh.",
       "role": "admin",
       "blocked": false
     }

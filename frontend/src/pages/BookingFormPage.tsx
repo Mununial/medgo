@@ -144,7 +144,7 @@ export default function BookingFormPage() {
         };
 
         try {
-            const resp = await fetch('http://localhost:5000/api/book-service', {
+            const resp = await fetch(`${API_BASE_URL}/api/book-service`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(bookingData)
